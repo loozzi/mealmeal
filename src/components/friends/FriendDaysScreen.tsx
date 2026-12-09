@@ -15,14 +15,13 @@ import { FriendRow } from "./FriendRow";
 const SKELETON = "animate-pulse rounded-md bg-line/70 motion-reduce:animate-none";
 const MAIN = "flex flex-col gap-4 px-4 pt-2 pb-[calc(2rem+env(safe-area-inset-bottom))]";
 
-type Result = { nonce: number; data?: FriendDaysResponse; error?: { notFriend: boolean; message: string } };
+/** `today` is the day the load asked for, so the "Hôm nay" label matches the numbers shown. */
+type Result = { nonce: number; today: DateKey; data?: FriendDaysResponse; error?: { notFriend: boolean; message: string } };
 
 /** /friends/view?uid= (friends design §7.3): a friend's last 30 days, and unfriending. */
 export function FriendDaysScreen() {
   const router = useRouter();
   const uid = useSearchParams().get("uid");
-  // Behind AppGate this never renders on the server, so the visitor's own clock decides "today".
-  const [today] = useState<DateKey>(() => todayKey());
   const [nonce, setNonce] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
   const [confirm, setConfirm] = useState(false);
@@ -36,12 +35,15 @@ export function FriendDaysScreen() {
   useEffect(() => {
     if (!uid) return;
     let live = true;
+    // Read the clock on every load: a page left open past midnight must ask for the new day.
+    const today = todayKey();
     fetchFriendDays(uid, today).then(
-      (data) => live && setResult({ nonce, data }),
+      (data) => live && setResult({ nonce, today, data }),
       (err: unknown) =>
         live &&
         setResult({
           nonce,
+          today,
           error: {
             notFriend: err instanceof FriendsClientError && err.code === "NOT_FRIEND",
             message: friendsErrorMessage(err),
@@ -51,7 +53,7 @@ export function FriendDaysScreen() {
     return () => {
       live = false;
     };
-  }, [uid, today, nonce]);
+  }, [uid, nonce]);
 
   const loading = result?.nonce !== nonce;
   const data = result?.data;
@@ -114,7 +116,7 @@ export function FriendDaysScreen() {
           <ul className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
             {data.days.map((day) => (
               <li key={day.date}>
-                <FriendRow label={formatFriendDayLabel(day.date, today)} day={day} emptyText="—" />
+                <FriendRow label={formatFriendDayLabel(day.date, result.today)} day={day} emptyText="—" />
               </li>
             ))}
           </ul>

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ErrorNote } from "@/components/ui/ErrorNote";
 import { Field, INPUT_CLASS, fieldAria } from "@/components/ui/Field";
-import { todayKey, type DateKey } from "@/lib/dates";
+import { todayKey } from "@/lib/dates";
 import {
   addFriendByCode,
   fetchFriends,
@@ -36,8 +36,6 @@ type Me = NonNullable<FriendsOverview["me"]>;
 export function FriendsScreen() {
   const router = useRouter();
   const params = useSearchParams();
-  // Behind AppGate this never renders on the server, so the visitor's own clock decides "today".
-  const [today] = useState<DateKey>(() => todayKey());
   const [data, setData] = useState<FriendsOverview | null>(null);
   const [nonce, setNonce] = useState(0);
   const [result, setResult] = useState<{ nonce: number; error: string | null } | null>(null);
@@ -56,7 +54,8 @@ export function FriendsScreen() {
 
   useEffect(() => {
     let live = true;
-    fetchFriends(today).then(
+    // Read the clock on every load: a page left open past midnight must ask for the new day.
+    fetchFriends(todayKey()).then(
       (overview) => {
         if (!live) return;
         setData(overview);
@@ -67,7 +66,7 @@ export function FriendsScreen() {
     return () => {
       live = false;
     };
-  }, [today, nonce]);
+  }, [nonce]);
 
   const setMe = (me: Me) => setData((d) => ({ friends: d?.friends ?? [], me }));
 

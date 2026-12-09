@@ -96,3 +96,27 @@ test("friends see each other's daily calories and goal", async ({ browser, baseU
   expect(errorsA).toEqual([expect.stringContaining("status of 400")]);
   expect(errorsB).toEqual([]);
 });
+
+test("Tải lại after midnight asks for the new day", async ({ browser, baseURL }) => {
+  const page = await device(browser, baseURL);
+  const errors = trackErrors(page);
+  await page.clock.install({ time: new Date() });
+  await signIn(page, uniqueEmail("midnight"));
+  await onboard(page);
+  await page.goto("/friends");
+  await page.getByLabel("Tên hiển thị").fill("Cú đêm");
+  await page.getByRole("button", { name: "Tiếp tục" }).click();
+  await expect(page.getByText("Chưa có bạn bè.", { exact: false })).toBeVisible();
+
+  await page.clock.setSystemTime(Date.now() + 24 * 60 * 60 * 1000);
+  const tomorrow = await page.evaluate(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  });
+  const [request] = await Promise.all([
+    page.waitForRequest((r) => r.url().includes("/api/friends?") && r.method() === "GET"),
+    page.getByRole("button", { name: "Tải lại" }).click(),
+  ]);
+  expect(new URL(request.url()).searchParams.get("today")).toBe(tomorrow);
+  expect(errors).toEqual([]);
+});
