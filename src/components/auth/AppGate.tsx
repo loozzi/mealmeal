@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { useHasGoal } from "@/lib/db-hooks";
 import { hasLegacyData, runMigration } from "@/lib/migrate";
+import { rememberInvite, takeInvite } from "@/lib/pending-invite";
 import { useAuth } from "./AuthProvider";
 
 const LOGIN = "/login";
@@ -25,6 +26,11 @@ export function AppGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const onLogin = pathname === LOGIN;
+
+  // Declared before the redirect effect so an invite code is saved before /login replaces the URL.
+  useEffect(() => {
+    rememberInvite(pathname, window.location.search);
+  }, [pathname]);
 
   const redirectTo = user === null && !onLogin ? LOGIN : user && onLogin ? "/" : null;
   useEffect(() => {
@@ -124,5 +130,22 @@ function GoalCheck({ children }: { children: ReactNode }) {
   }, [redirectTo, router]);
 
   if (hasGoal === undefined || redirectTo) return <Blank />;
-  return <>{children}</>;
+  return (
+    <>
+      <InviteResume />
+      {children}
+    </>
+  );
+}
+
+/** Past every gate: sends the visitor back to the invite they opened before signing in. */
+function InviteResume() {
+  const pathname = usePathname();
+  const router = useRouter();
+  useEffect(() => {
+    if (pathname === "/friends") return;
+    const code = takeInvite();
+    if (code) router.replace(`/friends?code=${code}`);
+  }, [pathname, router]);
+  return null;
 }
