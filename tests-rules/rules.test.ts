@@ -149,3 +149,13 @@ describe("usage counters", () => {
     }
   });
 });
+
+describe("friends collections", () => {
+  test("signed-in users cannot read or write friends data, even their own", async () => {
+    const u1 = () => env.authenticatedContext("u1").firestore();
+    for (const path of ["social/u1", "social/u1/friends/x", "friendCodes/ABC234", "friendAttempts/u1"]) {
+      await assertFails(getDoc(doc(u1(), path)));
+      await assertFails(setDoc(doc(u1(), path), { a: 1 }));
+    }
+  });
+});

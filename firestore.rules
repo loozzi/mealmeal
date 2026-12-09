@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // MealMeal: each signed-in user reads and writes only users/{their uid}/**.
-// usageDaily and usageTotals belong to the server alone.
+// usageDaily, usageTotals, social, friendCodes and friendAttempts belong to the server alone.
 // Photos never reach Firestore, so any document carrying a `photo` field is refused.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -47,6 +47,19 @@ service cloud.firestore {
     }
 
     match /usageTotals/{uid} {
+      allow read, write: if false;
+    }
+
+    // Friends: profiles, codes, links and add-friend counters. Server only (Admin SDK).
+    match /social/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /friendCodes/{code} {
+      allow read, write: if false;
+    }
+
+    match /friendAttempts/{uid} {
       allow read, write: if false;
     }
   }
