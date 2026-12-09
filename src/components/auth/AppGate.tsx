@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { useHasGoal } from "@/lib/db-hooks";
 import { hasLegacyData, runMigration } from "@/lib/migrate";
@@ -27,8 +27,9 @@ export function AppGate({ children }: { children: ReactNode }) {
   const router = useRouter();
   const onLogin = pathname === LOGIN;
 
-  // Declared before the redirect effect so an invite code is saved before /login replaces the URL.
-  useEffect(() => {
+  // A layout effect runs before every passive effect: the invite is saved before the redirect below
+  // replaces the URL, and before /friends (a child, whose effects run first) clears it.
+  useLayoutEffect(() => {
     rememberInvite(pathname, window.location.search);
   }, [pathname]);
 

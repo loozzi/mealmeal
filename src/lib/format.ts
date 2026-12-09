@@ -1,4 +1,4 @@
-import { parseDateKey, type DateKey } from "./dates";
+import { addDays, parseDateKey, type DateKey } from "./dates";
 
 // Strings are assembled by hand (no Intl) so output does not depend on the runtime's locale data.
 
@@ -50,6 +50,14 @@ export function formatMonth(k: DateKey): string {
 
 /** Column headers for a Monday-first week. */
 export const WEEKDAY_SHORT: readonly string[] = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+
+/** "Hôm nay", "Hôm qua", else "T2, 07/12" (a friend's day list). */
+export function formatFriendDayLabel(k: DateKey, today: DateKey): string {
+  if (k === today) return "Hôm nay";
+  if (k === addDays(today, -1)) return "Hôm qua";
+  const d = parts(k);
+  return `${WEEKDAY_SHORT[(d.getDay() + 6) % 7]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+}
 
 /** US dollars with a comma decimal: 4 decimals under $1 (small costs stay visible), else 2. */
 export function formatUsd(n: number): string {

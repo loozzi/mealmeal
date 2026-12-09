@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import {
-  WEEKDAY_SHORT, formatDate, formatDateTime, formatUsd, formatUsdRate, formatDayLong, formatGrams, formatInt, formatMonth, parseDecimal,
+  WEEKDAY_SHORT, formatDate, formatFriendDayLabel, formatDateTime, formatUsd, formatUsdRate, formatDayLong, formatGrams, formatInt, formatMonth, parseDecimal,
 } from "@/lib/format";
 
 test("formatInt", () => {
@@ -50,4 +50,12 @@ test("formatUsdRate keeps at least 2 decimals and drops trailing zeros", () => {
   expect(formatUsdRate(0.4)).toBe("$0,40");
   expect(formatUsdRate(0.075)).toBe("$0,075");
   expect(formatUsdRate(2.5)).toBe("$2,50");
+});
+
+test("formatFriendDayLabel names today, yesterday, then weekday and date", () => {
+  expect(formatFriendDayLabel("2026-12-09", "2026-12-09")).toBe("Hôm nay");
+  expect(formatFriendDayLabel("2026-12-08", "2026-12-09")).toBe("Hôm qua");
+  expect(formatFriendDayLabel("2026-12-07", "2026-12-09")).toBe("T2, 07/12");
+  expect(formatFriendDayLabel("2026-12-06", "2026-12-09")).toBe("CN, 06/12");
+  expect(formatFriendDayLabel("2026-11-30", "2026-12-09")).toBe("T2, 30/11");
 });

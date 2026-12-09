@@ -67,6 +67,14 @@ function Home() {
     <>
       <header className="flex min-h-14 items-center px-4 pt-[env(safe-area-inset-top)]">
         <p className="flex-1 text-xl font-bold">MealMeal</p>
+        <Link href="/friends" aria-label="Bạn bè" className="inline-flex size-11 items-center justify-center rounded-full active:bg-line/60">
+          <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="9" cy="8" r="3.5" />
+            <path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5" />
+            <circle cx="17" cy="9" r="2.8" />
+            <path d="M16.5 13.6c2.8.2 5 2.6 5 5.4" />
+          </svg>
+        </Link>
         <Link href="/settings" aria-label="Mục tiêu" className="-mr-2 inline-flex size-11 items-center justify-center rounded-full active:bg-line/60">
           <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="8.5" />
