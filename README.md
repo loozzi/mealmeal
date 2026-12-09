@@ -1,6 +1,6 @@
 # MealMeal
 
-Web app giúp bạn biết một bữa ăn có bao nhiêu calories và chất dinh dưỡng. Chụp ảnh bữa ăn hoặc gõ mô tả khẩu phần, AI ước tính từng món, bạn chỉnh lại khối lượng nếu cần rồi lưu. Trang chính có lịch, mỗi ngày một vòng tròn cho biết đã ăn bao nhiêu so với mục tiêu calories (thâm hụt, giữ cân hoặc bulking). Mỗi bữa ăn có thể xuất thành ảnh để chia sẻ.
+Web app giúp bạn biết một bữa ăn có bao nhiêu calories và chất dinh dưỡng. Chụp ảnh bữa ăn hoặc gõ mô tả khẩu phần, AI ước tính từng món, bạn chỉnh lại khối lượng nếu cần rồi lưu. Trang chính có lịch, mỗi ngày một vòng tròn cho biết đã ăn bao nhiêu so với mục tiêu calories (thâm hụt, giữ cân hoặc bulking). Mỗi bữa ăn có thể xuất thành ảnh để chia sẻ. Có thể kết bạn bằng mã 6 ký tự để xem calories đã ăn mỗi ngày và mục tiêu của nhau (không xem tên món, ảnh hay số liệu khác).
 
 Thiết kế cho điện thoại. Có thể thêm vào màn hình chính như một ứng dụng. Cần đăng nhập bằng Google; dữ liệu theo tài khoản nên mở ở máy nào cũng xem và thêm được.
 
@@ -12,6 +12,7 @@ Thiết kế cho điện thoại. Có thể thêm vào màn hình chính như m�
 - Đăng xuất xóa bản sao Firestore trên máy; ảnh vẫn ở lại máy.
 - Server chỉ kiểm token đăng nhập và chuyển ảnh/mô tả sang nhà cung cấp AI để phân tích. Server không lưu và không ghi log ảnh, mô tả hay email; log chỉ có mã kết quả và thời gian xử lý, không có uid.
 - **Số liệu sử dụng AI** (số lượt phân tích, số lượt gọi AI, token vào/ra) được server đếm theo uid và theo ngày giờ Việt Nam, lưu ở Firestore `usageDaily/{ngày}_{uid}` và `usageTotals/{uid}`. Rules chặn mọi truy cập từ app; chỉ server (`firebase-admin`) đọc/ghi. Số liệu này dùng cho trang quản trị.
+- **Bạn bè:** tên hiển thị tự đặt, mã kết bạn và danh sách bạn lưu ở Firestore `social/{uid}` (cùng `social/{uid}/friends/{uid bạn}`), `friendCodes/{mã}` và `friendAttempts/{uid}` (đếm lượt thêm bạn). Rules chặn mọi truy cập từ app; chỉ server đọc/ghi. Bạn bè chỉ nhận được tổng calories đã ăn, số bữa và mục tiêu của từng ngày (30 ngày gần nhất), do server tính từ bữa ăn.
 
 ## Chạy trên máy
 
@@ -109,6 +110,15 @@ Số liệu chỉ có từ lúc service account được cấu hình; các lư�
 
 **Lượt đọc Firestore:** mỗi lần mở hoặc làm mới trang với N người dùng tốn khoảng `N` (usageTotals) + `N` (đếm bữa ăn) + số cặp (người, ngày) có dùng trong khoảng (tối đa `30 × N`). Với 100 người và khoảng 30 ngày: tối đa khoảng 3.200 lượt. Gói free có 50.000 lượt mỗi ngày, đủ dùng.
 
+## Bạn bè
+
+Trang `/friends` (nút "Bạn bè" trên trang chủ): đặt tên hiển thị để có mã kết bạn, gửi mã hoặc link `/friends?code=…` cho người khác, hoặc nhập mã của họ. Kết bạn là hai chiều; hủy kết bạn thì cả hai không còn thấy nhau. Mỗi người tối đa 50 bạn, thêm bạn tối đa 10 lần/phút và 30 lần/ngày.
+
+Cài đặt (chủ dự án tự làm), dùng chung service account của trang quản trị (`FIREBASE_SERVICE_ACCOUNT_B64`), không có biến môi trường mới:
+
+1. **Trước khi deploy Vercel**, publish `firestore.rules` mới (chặn `social`, `friendCodes`, `friendAttempts` từ app): `firebase deploy --only firestore:rules`, hoặc dán vào tab **Rules** rồi **Publish**.
+2. Deploy lại Vercel.
+
 ## Thêm vào màn hình chính
 
 - **iPhone (Safari):** nút Chia sẻ → "Thêm vào MH chính".
@@ -121,3 +131,4 @@ Số liệu chỉ có từ lúc service account được cấu hình; các lư�
 - Kết quả nghiệm thu: `docs/superpowers/acceptance-report.md`
 - Đăng nhập và đồng bộ: `docs/superpowers/specs/2026-11-17-mealmeal-sync-design.md`, `docs/superpowers/plans/2026-11-17-mealmeal-sync.md`
 - Trang quản trị: `docs/superpowers/specs/2026-11-18-mealmeal-admin-design.md`, `docs/superpowers/plans/2026-11-18-mealmeal-admin.md`
+- Bạn bè: `docs/superpowers/specs/2026-12-09-mealmeal-friends-design.md`, `docs/superpowers/plans/2026-12-09-mealmeal-friends.md`

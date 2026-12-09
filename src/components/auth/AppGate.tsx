@@ -133,7 +133,8 @@ function GoalCheck({ children }: { children: ReactNode }) {
   if (hasGoal === undefined || redirectTo) return <Blank />;
   return (
     <>
-      <InviteResume />
+      {/* Not on /onboarding: an invite opened there would bounce between it and /friends. */}
+      {hasGoal && <InviteResume />}
       {children}
     </>
   );

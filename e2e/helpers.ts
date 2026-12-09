@@ -63,8 +63,11 @@ export async function signIn(page: Page, email: string): Promise<void> {
   await expect(page).not.toHaveURL(/\/login$/);
 }
 
-/** Fills onboarding with fixed numbers (target 2.000 kcal) and lands on home. */
-export async function onboard(page: Page): Promise<void> {
+/**
+ * Fills onboarding with fixed numbers (target 2.000 kcal) and lands on home, or on `landing` when
+ * something sends the user on from there (a pending friend invite goes to /friends).
+ */
+export async function onboard(page: Page, landing: RegExp = /\/$/): Promise<void> {
   await page.goto("/");
   await expect(page).toHaveURL(/\/onboarding$/);
 
@@ -80,7 +83,7 @@ export async function onboard(page: Page): Promise<void> {
   await expect(target).toHaveValue("2100");
   await target.fill("2000");
   await page.getByRole("button", { name: "Bắt đầu" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(landing);
 }
 
 /** Adds a meal from a text description (and a photo if asked), with `/api/analyze` faked. */

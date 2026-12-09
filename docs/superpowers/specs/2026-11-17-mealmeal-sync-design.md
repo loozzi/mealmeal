@@ -131,6 +131,7 @@ Chạy lại bước này nhiều lần vẫn cho cùng một kết quả, vì g
 File `firestore.rules` nằm ở gốc repo.
 
 - Chỉ `request.auth.uid == uid` mới đọc và ghi được `users/{uid}` và mọi thứ bên dưới. Mọi đường dẫn khác bị chặn.
+  - Ghi chú (tính năng bạn bè, `2026-12-09-mealmeal-friends-design.md`): `social/**`, `friendCodes/**`, `friendAttempts/**` bị chặn hoàn toàn từ trình duyệt; chỉ server (`firebase-admin`) đọc/ghi.
 - Kiểm dữ liệu ghi ở mức vừa đủ để chặn rác:
   - bữa: `date` khớp `^\d{4}-\d{2}-\d{2}$`, `items` là list dài tối đa 30, `title` là chuỗi dài tối đa 200;
   - mục tiêu: `targetKcal` trong khoảng 800–6000;
