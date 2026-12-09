@@ -3,6 +3,8 @@ import type { MealItem, Nutrients } from "./types";
 
 export const GRAMS_MIN = 1;
 export const GRAMS_MAX = 5000;
+export const KCAL_MIN = 0;
+export const KCAL_MAX = 10_000;
 
 const ZERO: Nutrients = { kcal: 0, carbs: 0, protein: 0, fat: 0, fiber: 0 };
 
@@ -27,6 +29,11 @@ export function itemNutrients(item: MealItem): Nutrients {
   const k = item.grams / 100;
   const p = item.per100;
   return { kcal: p.kcal * k, carbs: p.carbs * k, protein: p.protein * k, fat: p.fat * k, fiber: p.fiber * k };
+}
+
+/** Sets an item's calories at its current weight; later weight changes scale from the new value. */
+export function withItemKcal(item: MealItem, kcal: number): MealItem {
+  return { ...item, per100: { ...item.per100, kcal: (kcal * 100) / item.grams } };
 }
 
 export function sumNutrients(list: Nutrients[]): Nutrients {

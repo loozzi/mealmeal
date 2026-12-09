@@ -26,6 +26,14 @@ test("onboarding, add, edit, share and delete a meal", async ({ page }) => {
   await rice.fill("200");
   await expect(page.getByText("Tổng 500 kcal")).toBeVisible();
 
+  // 5b. Change an item's calories and change it back.
+  const riceKcal = page.getByLabel("Calories Cơm trắng (kcal)");
+  await expect(riceKcal).toHaveValue("260");
+  await riceKcal.fill("300");
+  await expect(page.getByText("Tổng 540 kcal")).toBeVisible();
+  await riceKcal.fill("260");
+  await expect(page.getByText("Tổng 500 kcal")).toBeVisible();
+
   // 6. Save and return home.
   await page.getByRole("button", { name: "Lưu bữa ăn" }).click();
   await expect(page).toHaveURL(/\/\?d=\d{4}-\d{2}-\d{2}$/);

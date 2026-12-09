@@ -253,6 +253,7 @@ Ba trạng thái trên cùng một màn hình:
 ```
 
 - Sửa khối lượng một món: calories và macro của món đó và tổng cập nhật ngay, tính theo mật độ dinh dưỡng trên 100g (mục 9.2). Khối lượng hợp lệ: 1–5.000 g.
+- Sửa calories một món (ô kcal cạnh ô khối lượng): đặt calories của món ở khối lượng hiện tại bằng cách ghi lại `per100.kcal = kcal × 100 / grams`; macro giữ nguyên. Sửa khối lượng sau đó thì calories co giãn theo giá trị mới. Calories hợp lệ: số nguyên 0–10.000 kcal.
 - `✕` xóa một món khỏi bữa. Không cho lưu khi không còn món nào.
 - Sửa được tên bữa.
 - "Phân tích lại": quay về (a) với ảnh và mô tả còn nguyên để người dùng bổ sung mô tả rồi gửi lại.
@@ -538,6 +539,7 @@ Các trường chỉ số trong `Profile` là tùy chọn vì người dùng có
 
 - Khi nhận kết quả AI, mỗi món được đổi sang `per100`: `per100.kcal = kcal / grams × 100`, tương tự cho các chất khác.
 - Giá trị của một món = `per100 × grams / 100`. Sửa khối lượng chỉ thay `grams`, nên sửa nhiều lần không tích lũy sai số làm tròn.
+- Sửa calories của món chỉ thay `per100.kcal` (hàm `withItemKcal`), không thêm trường mới vào dữ liệu lưu.
 - Tổng của bữa = tổng các món. Tổng của ngày = tổng các bữa có `date` bằng ngày đó. Không lưu tổng vào database; luôn tính từ danh sách món bằng một hàm duy nhất.
 - Chỉ làm tròn lúc hiển thị: calories là số nguyên, gam chất dinh dưỡng hiển thị số nguyên (dưới 10g thì một chữ số thập phân).
 

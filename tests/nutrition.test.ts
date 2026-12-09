@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import {
-  dayNutrients, itemNutrients, macroCalorieShares, mealNutrients, sumNutrients, toMealItem,
+  dayNutrients, itemNutrients, macroCalorieShares, mealNutrients, sumNutrients, toMealItem, withItemKcal,
 } from "@/lib/nutrition";
 
 const item = { name: "Cơm trắng", grams: 200, kcal: 260, carbs_g: 57, protein_g: 5, fat_g: 0.5, fiber_g: 0.6 };
@@ -19,6 +19,15 @@ test("itemNutrients scales with grams and round-trips", () => {
   expect(itemNutrients({ ...mi, grams: 100 }).carbs).toBeCloseTo(28.5);
   const back = { ...{ ...mi, grams: 100 }, grams: 200 };
   expect(itemNutrients(back)).toEqual(itemNutrients(mi));
+});
+
+test("withItemKcal sets calories at the current weight and keeps macros", () => {
+  const edited = withItemKcal(mi, 300);
+  expect(itemNutrients(edited).kcal).toBeCloseTo(300);
+  expect(itemNutrients(edited).carbs).toBeCloseTo(57);
+  expect(itemNutrients({ ...edited, grams: 100 }).kcal).toBeCloseTo(150);
+  expect(itemNutrients(withItemKcal(mi, 0)).kcal).toBe(0);
+  expect(mi.per100.kcal).toBeCloseTo(130);
 });
 
 test("meal and day totals", () => {
