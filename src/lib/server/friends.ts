@@ -215,7 +215,10 @@ export async function getOverview(db: Firestore, uid: string, today: DateKey): P
   const friends = rows
     .filter((r) => r !== null)
     .sort((a, b) => a.displayName.localeCompare(b.displayName, "vi") || a.since.localeCompare(b.since));
-  return { me: { displayName: String(me.get("displayName")), code: String(me.get("code")) }, friends };
+  return {
+    me: { displayName: String(me.get("displayName")), code: String(me.get("code")), shareMeals: me.get("shareMeals") === true },
+    friends,
+  };
 }
 
 export async function getFriendDays(
@@ -236,6 +239,7 @@ export async function getFriendDays(
   return {
     uid: friendUid,
     displayName: String(profile.get("displayName")),
+    sharesMeals: false,
     days: friendDayRange(
       meals.docs.map((m) => m.data()),
       goals,

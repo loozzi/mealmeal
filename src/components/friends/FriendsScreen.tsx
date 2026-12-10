@@ -31,6 +31,7 @@ const ICON_BUTTON = "inline-flex size-11 items-center justify-center rounded-ful
 const NAME_HINT = "Bạn bè chỉ thấy tên này cùng calories đã nạp và mục tiêu mỗi ngày của bạn.";
 
 type Me = NonNullable<FriendsOverview["me"]>;
+type MePatch = Pick<Me, "displayName" | "code"> & Partial<Me>;
 
 /** /friends (friends design §7.2): own profile and code, add by code, today's list. */
 export function FriendsScreen() {
@@ -68,7 +69,9 @@ export function FriendsScreen() {
     };
   }, [nonce]);
 
-  const setMe = (me: Me) => setData((d) => ({ friends: d?.friends ?? [], me }));
+  // Name and code results carry no `shareMeals`; keep the value the screen already has.
+  const setMe = (patch: MePatch) =>
+    setData((d) => ({ friends: d?.friends ?? [], me: { shareMeals: false, ...d?.me, ...patch } }));
 
   let content;
   if (!data) {
@@ -148,7 +151,7 @@ function Skeleton() {
 }
 
 /** Shared by first setup and later renames. Returns the saved profile or shows the error. */
-function useNameSave(onSaved: (me: Me) => void) {
+function useNameSave(onSaved: (me: MePatch) => void) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const save = async (raw: string) => {
@@ -172,7 +175,7 @@ function useNameSave(onSaved: (me: Me) => void) {
   return { busy, error, save, clearError: () => setError(null) };
 }
 
-function NameSetup({ onSaved }: { onSaved: (me: Me) => void }) {
+function NameSetup({ onSaved }: { onSaved: (me: MePatch) => void }) {
   // Starts empty on purpose: the name on the server is always one the user typed.
   const [name, setName] = useState("");
   const { busy, error, save } = useNameSave(onSaved);
@@ -206,7 +209,7 @@ function NameSetup({ onSaved }: { onSaved: (me: Me) => void }) {
   );
 }
 
-function Profile({ me, onChange }: { me: Me; onChange: (me: Me) => void }) {
+function Profile({ me, onChange }: { me: Me; onChange: (me: MePatch) => void }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
   const names = useNameSave(onChange);

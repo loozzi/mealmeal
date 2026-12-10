@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { friendDay, friendDayRange } from "@/lib/friend-days";
+import { friendDay, friendDayRange, friendMeals } from "@/lib/friend-days";
 import type { Goal } from "@/lib/types";
 
 const item = (grams: number, kcal100: number) => ({
@@ -49,4 +49,70 @@ test("range is newest first, fixed length, across a month boundary", () => {
   expect(days[0].date).toBe("2026-12-09");
   expect(days[29].date).toBe("2026-11-10");
   expect(days[2]).toMatchObject({ date: "2026-12-07", consumed: 500 });
+});
+
+const named = (name: unknown, grams: number, kcal100: number) => ({ ...item(grams, kcal100), name });
+
+test("friendMeals groups by day, sorts by time, empty time last", () => {
+  const out = friendMeals(
+    [
+      { date: "2026-12-09", time: "12:10", title: "Trưa", items: [named("Cơm", 100, 200)] },
+      { date: "2026-12-09", time: "", title: "Không giờ", items: [] },
+      { date: "2026-12-09", time: "07:30", title: "Sáng", items: [named("Phở", 100, 100)] },
+      { date: "2026-11-01", time: "08:00", title: "Cũ", items: [] },
+    ],
+    "2026-12-09",
+    30,
+  );
+  expect(Object.keys(out)).toEqual(["2026-12-09"]);
+  expect(out["2026-12-09"].map((m) => m.time)).toEqual(["07:30", "12:10", ""]);
+  expect(out["2026-12-09"].map((m) => m.title)).toEqual(["Sáng", "Trưa", "Không giờ"]);
+});
+
+test("friendMeals drops broken items and blanks bad fields", () => {
+  const out = friendMeals(
+    [
+      { date: "2026-12-09", time: 730, title: 5, items: [named(7, 100, 300), { grams: "x" }, null] },
+      { date: "2026-12-09", time: "7:30", title: "Hỏng", items: [{ grams: 10, per100: {} }] },
+    ],
+    "2026-12-09",
+    30,
+  );
+  expect(out["2026-12-09"]).toEqual([
+    { time: "", title: "", kcal: 300, items: [{ name: "", grams: 100, kcal: 300 }] },
+    { time: "", title: "Hỏng", kcal: 0, items: [] },
+  ]);
+});
+
+test("friendMeals kcal matches consumed", () => {
+  const all = [...meals, { date: "2026-12-07", items: [item(50, 333.3), { grams: 1 }] }];
+  const out = friendMeals(all, "2026-12-09", 30);
+  for (const d of ["2026-12-09", "2026-12-07"] as const) {
+    const sum = out[d].reduce((s, m) => s + m.kcal, 0);
+    expect(sum).toBeCloseTo(friendDay(all, goals, d).consumed, 9);
+  }
+});
+
+test("friendMeals returns only allowed keys", () => {
+  const out = friendMeals(
+    [
+      {
+        id: "m",
+        date: "2026-12-09",
+        time: "08:00",
+        title: "t",
+        description: "d",
+        notes: "n",
+        hasPhoto: true,
+        confidence: "high",
+        source: "ai",
+        items: [{ ...named("x", 100, 100), confidence: "low" }],
+      },
+    ],
+    "2026-12-09",
+    30,
+  );
+  const meal = out["2026-12-09"][0];
+  expect(Object.keys(meal).sort()).toEqual(["items", "kcal", "time", "title"]);
+  expect(Object.keys(meal.items[0]).sort()).toEqual(["grams", "kcal", "name"]);
 });

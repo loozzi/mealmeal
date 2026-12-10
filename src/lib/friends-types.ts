@@ -65,11 +65,23 @@ export type FriendDay = {
 };
 
 export type FriendsOverview = {
-  me: { displayName: string; code: string } | null;
+  me: { displayName: string; code: string; shareMeals: boolean } | null;
   friends: Array<{ uid: string; displayName: string; since: string; today: FriendDay }>;
 };
 
-export type FriendDaysResponse = { uid: string; displayName: string; days: FriendDay[] };
+/** kcal unrounded. */
+export type FriendMealItem = { name: string; grams: number; kcal: number };
+export type FriendMeal = { time: string; title: string; kcal: number; items: FriendMealItem[] };
+
+export type FriendDaysResponse = {
+  uid: string;
+  displayName: string;
+  /** The friend turned on "Cho bạn bè xem món ăn". */
+  sharesMeals: boolean;
+  days: FriendDay[];
+  /** Present only when `sharesMeals`; days without meals have no key. */
+  meals?: Record<DateKey, FriendMeal[]>;
+};
 
 const CODE_RE = new RegExp(`^[${FRIEND_CODE_ALPHABET}]{${FRIEND_CODE_LENGTH}}$`);
 
