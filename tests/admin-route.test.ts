@@ -56,7 +56,7 @@ describe("GET /api/admin/stats", () => {
   });
 
   it("400 for an unknown range", async () => {
-    expect(await expectError(await get("?range=1y"), 400, "INVALID_INPUT")).toBe("Khoảng thời gian không hợp lệ.");
+    expect(await expectError(await get("?range=1y"), 400, "INVALID_INPUT")).toBe("Yêu cầu không hợp lệ.");
   });
 
   it("503 without admin credentials", async () => {

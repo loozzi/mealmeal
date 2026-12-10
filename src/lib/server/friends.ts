@@ -179,7 +179,7 @@ export async function removeFriend(db: Firestore, uid: string, friendUid: string
 const GOAL_MODES: readonly GoalMode[] = ["cut", "maintain", "bulk"];
 
 /** Goal documents that have what goalForDate and the response need; others are ignored. */
-async function readGoals(db: Firestore, uid: string): Promise<Goal[]> {
+export async function readGoals(db: Firestore, uid: string): Promise<Goal[]> {
   const snap = await db.collection(`users/${uid}/goals`).get();
   const goals: Goal[] = [];
   for (const doc of snap.docs) {
