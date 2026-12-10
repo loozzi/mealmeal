@@ -24,6 +24,7 @@ import {
 } from "@/lib/friends-types";
 import { clearInvite } from "@/lib/pending-invite";
 import { FriendRow } from "./FriendRow";
+import { ShareMealsSwitch } from "./ShareMealsSwitch";
 
 const SKELETON = "animate-pulse rounded-md bg-line/70 motion-reduce:animate-none";
 const ICON_BUTTON = "inline-flex size-11 items-center justify-center rounded-full active:bg-line/60 disabled:opacity-45";
@@ -31,7 +32,7 @@ const ICON_BUTTON = "inline-flex size-11 items-center justify-center rounded-ful
 const NAME_HINT = "Bạn bè chỉ thấy tên này cùng calories đã nạp và mục tiêu mỗi ngày của bạn.";
 
 type Me = NonNullable<FriendsOverview["me"]>;
-type MePatch = Pick<Me, "displayName" | "code"> & Partial<Me>;
+type MePatch = Partial<Me>;
 
 /** /friends (friends design §7.2): own profile and code, add by code, today's list. */
 export function FriendsScreen() {
@@ -69,9 +70,9 @@ export function FriendsScreen() {
     };
   }, [nonce]);
 
-  // Name and code results carry no `shareMeals`; keep the value the screen already has.
+  // Each result patches only what it returned: name and code results carry no `shareMeals`.
   const setMe = (patch: MePatch) =>
-    setData((d) => ({ friends: d?.friends ?? [], me: { shareMeals: false, ...d?.me, ...patch } }));
+    setData((d) => ({ friends: d?.friends ?? [], me: { displayName: "", code: "", shareMeals: false, ...d?.me, ...patch } }));
 
   let content;
   if (!data) {
@@ -327,6 +328,7 @@ function Profile({ me, onChange }: { me: Me; onChange: (me: MePatch) => void }) 
         </p>
       )}
       <ErrorNote message={error} />
+      <ShareMealsSwitch value={me.shareMeals} onChange={(shareMeals) => onChange({ shareMeals })} />
       <ConfirmDialog
         open={confirmRotate}
         title="Đổi mã kết bạn?"
