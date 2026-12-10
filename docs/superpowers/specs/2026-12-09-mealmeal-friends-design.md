@@ -8,6 +8,8 @@
 
 Hai người dùng MealMeal kết bạn với nhau để xem **mỗi ngày người kia đã nạp bao nhiêu kcal và mục tiêu kcal của họ là bao nhiêu**. Chỉ vậy. Bạn bè không thấy món ăn, ảnh, số đo cơ thể hay bất kỳ thông tin nào khác.
 
+> Cập nhật 10/12/2026: món ăn (giờ, tên bữa, tên món, gram, kcal) hiện cho bạn bè khi chủ tài khoản bật công tắc "Cho bạn bè xem món ăn", xem `docs/superpowers/specs/2026-12-10-mealmeal-friend-meals-design.md`.
+
 Chi phí vận hành vẫn là **0 đồng**: Firebase gói Spark và Vercel gói Hobby đang có, không thêm dịch vụ.
 
 ## 2. Mục tiêu, ngoài phạm vi, điều phải tránh
@@ -26,14 +28,14 @@ Chi phí vận hành vẫn là **0 đồng**: Firebase gói Spark và Vercel gó
 - Tìm bạn theo email, tên Google, số điện thoại.
 - Bình luận, thả tim, nhắc nhở, thông báo đẩy, bảng xếp hạng.
 - Cập nhật trực tiếp (realtime). Số liệu tải lại mỗi lần mở trang hoặc bấm "Tải lại".
-- Ẩn từng ngày hoặc chọn cho bạn nào xem cái gì. Đã là bạn thì thấy đủ phần §2.1.
+- Ẩn từng ngày hoặc chọn cho bạn nào xem cái gì. Đã là bạn thì thấy đủ phần §2.1. (Công tắc chung cho xem món ăn: `docs/superpowers/specs/2026-12-10-mealmeal-friend-meals-design.md`.)
 - Chặn (block) người dùng. Hủy kết bạn rồi đổi mã là đủ.
 - Ảnh đại diện.
 - Xem bạn bè lúc offline. Trang bạn bè cần mạng.
 
 ### 2.3 Điều phải tránh
 
-- Bạn bè (hay bất kỳ ai) đọc được **tên món, mô tả, số đo cơ thể, ảnh** của người khác, qua API hay trực tiếp từ Firestore.
+- Bạn bè (hay bất kỳ ai) đọc được **tên món, mô tả, số đo cơ thể, ảnh** của người khác, qua API hay trực tiếp từ Firestore. (Ngoại lệ: tên món, gram, kcal từng món khi chủ tài khoản bật công tắc, xem `docs/superpowers/specs/2026-12-10-mealmeal-friend-meals-design.md`; mô tả, số đo, ảnh vẫn không.)
 - Người **không phải bạn** đọc được kcal hay mục tiêu của ai đó, kể cả khi đoán được uid.
 - Dò mã kết bạn bằng cách thử hàng loạt.
 - Lưu tổng dinh dưỡng vào database (quy tắc AGENTS.md vẫn giữ). Tổng kcal chỉ tính lúc trả API, bằng `src/lib/nutrition.ts`.

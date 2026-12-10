@@ -30,7 +30,7 @@ async function checkNarrowLayout(page: Page) {
 
 const CODE_RE = /^[2-9A-HJ-NP-Z]{3}-[2-9A-HJ-NP-Z]{3}$/;
 
-test("friends see each other's daily calories and goal", async ({ browser, baseURL }) => {
+test("friends see each other's daily calories, goal and shared meals", async ({ browser, baseURL }) => {
   const a = await device(browser, baseURL);
   const b = await device(browser, baseURL);
   const errorsA = trackErrors(a);
@@ -76,6 +76,31 @@ test("friends see each other's daily calories and goal", async ({ browser, baseU
   await expect(days).toHaveCount(30);
   await expect(days.first()).toContainText("Hôm nay");
   await expect(days.first()).toContainText("500 / 2.000");
+  // Meal sharing is off by default: no day opens.
+  await expect(a.getByText("Bình chưa bật cho bạn bè xem món ăn.")).toBeVisible();
+  await expect(a.locator("main [aria-expanded]")).toHaveCount(0);
+  await checkNarrowLayout(a);
+
+  // B turns on meal sharing; A reloads and opens today.
+  await b.goto("/friends");
+  const sharing = b.getByRole("switch", { name: /Cho bạn bè xem món ăn/ });
+  await expect(sharing).toHaveAttribute("aria-checked", "false");
+  await sharing.click();
+  await expect(sharing).toHaveAttribute("aria-checked", "true");
+  await checkNarrowLayout(b);
+  await a.reload();
+  await expect(days).toHaveCount(30);
+  await expect(a.getByText("Bình chưa bật cho bạn bè xem món ăn.")).toHaveCount(0);
+  const today = days.first().getByRole("button");
+  await expect(today).toHaveAttribute("aria-expanded", "false");
+  await today.click();
+  await expect(today).toHaveAttribute("aria-expanded", "true");
+  const todayMeals = days.first();
+  await expect(todayMeals).toContainText("Cơm gà");
+  await expect(todayMeals).toContainText("500 kcal");
+  await expect(todayMeals).toContainText("Cơm trắng · 200 g");
+  await expect(todayMeals).toContainText("Gà áp chảo · 150 g");
+  await expect(todayMeals).not.toContainText("Bữa ăn");
   await checkNarrowLayout(a);
 
   // A unfriends B; neither sees the other any more.

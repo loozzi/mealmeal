@@ -1,7 +1,7 @@
 # MealMeal: cho bạn bè xem món ăn (tự chọn bật)
 
 - Ngày: 10/12/2026
-- Trạng thái: chờ chủ dự án duyệt
+- Trạng thái: đã duyệt, đã làm
 - Dựa trên: spec bạn bè `docs/superpowers/specs/2026-12-09-mealmeal-friends-design.md` (gọi tắt "spec bạn bè"). Spec này chỉ ghi những gì thêm hoặc đổi; phần nào không nhắc tới thì giữ nguyên.
 
 ## 1. Mục đích
