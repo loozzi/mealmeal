@@ -8,6 +8,7 @@ import {
   removeFriend,
   rotateFriendCode,
   saveDisplayName,
+  setShareMeals,
 } from "@/lib/friends-client";
 
 const res = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
@@ -56,6 +57,12 @@ describe("friends client requests", () => {
     fetchMock.mockResolvedValueOnce(res(200, { displayName: "An", code: "XYZ234" }));
     await expect(rotateFriendCode(token)).resolves.toEqual({ displayName: "An", code: "XYZ234" });
     expect(call()).toMatchObject({ url: "/api/friends/me/code", method: "POST" });
+  });
+
+  it("setShareMeals puts the switch", async () => {
+    fetchMock.mockResolvedValueOnce(res(200, { shareMeals: true }));
+    await expect(setShareMeals(true, token)).resolves.toEqual({ shareMeals: true });
+    expect(call()).toMatchObject({ url: "/api/friends/me/sharing", method: "PUT", body: '{"shareMeals":true}' });
   });
 
   it("removeFriend sends DELETE with an encoded uid", async () => {

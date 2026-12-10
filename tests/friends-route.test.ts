@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   addFriend: vi.fn(),
   removeFriend: vi.fn(),
   getFriendDays: vi.fn(),
+  setShareMeals: vi.fn(),
 }));
 
 vi.mock("@/lib/server/auth", () => ({ verifyIdToken: mocks.verify }));
@@ -31,6 +32,7 @@ vi.mock("@/lib/server/friends", () => {
     addFriend: mocks.addFriend,
     removeFriend: mocks.removeFriend,
     getFriendDays: mocks.getFriendDays,
+    setShareMeals: mocks.setShareMeals,
   };
 });
 
@@ -38,6 +40,7 @@ import { DELETE, GET, POST } from "@/app/api/friends/route";
 import { GET as GET_DAYS } from "@/app/api/friends/days/route";
 import { POST as POST_CODE } from "@/app/api/friends/me/code/route";
 import { PUT } from "@/app/api/friends/me/route";
+import { PUT as PUT_SHARING } from "@/app/api/friends/me/sharing/route";
 import { FriendsError } from "@/lib/server/friends";
 
 const DB = { fake: true };
@@ -62,6 +65,7 @@ const routes = (headers: Record<string, string>) => [
   () => PUT(req("/api/friends/me", { method: "PUT", ...json({ displayName: "An" }) }, headers)),
   () => POST_CODE(req("/api/friends/me/code", { method: "POST" }, headers)),
   () => GET_DAYS(req("/api/friends/days?uid=f1&to=2026-12-09", {}, headers)),
+  () => PUT_SHARING(req("/api/friends/me/sharing", { method: "PUT", ...json({ shareMeals: true }) }, headers)),
 ];
 
 let info: ReturnType<typeof vi.spyOn>;
@@ -81,7 +85,36 @@ beforeEach(() => {
   mocks.addFriend.mockResolvedValue({ uid: "f1", displayName: "Bình" });
   mocks.removeFriend.mockResolvedValue(undefined);
   mocks.getFriendDays.mockResolvedValue({ uid: "f1", displayName: "Bình", days: [] });
+  mocks.setShareMeals.mockImplementation(async (_db: unknown, _uid: string, v: boolean) => ({ shareMeals: v }));
   info = vi.spyOn(console, "info").mockImplementation(() => {});
+});
+
+describe("PUT /api/friends/me/sharing", () => {
+  const put = (body: unknown) => PUT_SHARING(req("/api/friends/me/sharing", { method: "PUT", ...json(body) }));
+
+  it("400 INVALID_INPUT unless shareMeals is a boolean", async () => {
+    for (const body of [{}, { shareMeals: "true" }, { shareMeals: 1 }, { shareMeals: null }, "not json"]) {
+      await expectError(await put(body), 400, "INVALID_INPUT");
+    }
+    expect(mocks.setShareMeals).not.toHaveBeenCalled();
+  });
+
+  it("saves the switch and logs without uid or value", async () => {
+    const res = await put({ shareMeals: true });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(await res.json()).toEqual({ shareMeals: true });
+    expect(mocks.setShareMeals).toHaveBeenCalledWith(DB, "u1", true);
+    expect(info).toHaveBeenCalledTimes(1);
+    expect(info.mock.calls[0][0]).toMatch(/^friends sharing OK \d+ms$/);
+
+    expect(await (await put({ shareMeals: false })).json()).toEqual({ shareMeals: false });
+  });
+
+  it("409 NO_PROFILE without a profile", async () => {
+    mocks.setShareMeals.mockRejectedValue(new FriendsError("NO_PROFILE"));
+    await expectError(await put({ shareMeals: true }), 409, "NO_PROFILE");
+  });
 });
 
 describe("friends routes", () => {

@@ -27,16 +27,27 @@ export function uidParam(req: Request, name = "uid"): string {
   return raw;
 }
 
-/** A string field of the JSON body. */
-export async function bodyString(req: Request, field: string): Promise<string> {
+async function bodyField(req: Request, field: string): Promise<unknown> {
   let body: unknown;
   try {
     body = await req.json();
   } catch {
     throw new FriendsError("INVALID_INPUT");
   }
-  const value = body && typeof body === "object" ? (body as Record<string, unknown>)[field] : undefined;
+  return body && typeof body === "object" ? (body as Record<string, unknown>)[field] : undefined;
+}
+
+/** A string field of the JSON body. */
+export async function bodyString(req: Request, field: string): Promise<string> {
+  const value = await bodyField(req, field);
   if (typeof value !== "string") throw new FriendsError("INVALID_INPUT");
+  return value;
+}
+
+/** A boolean field of the JSON body; "true", 1 and null are refused. */
+export async function bodyBoolean(req: Request, field: string): Promise<boolean> {
+  const value = await bodyField(req, field);
+  if (typeof value !== "boolean") throw new FriendsError("INVALID_INPUT");
   return value;
 }
 

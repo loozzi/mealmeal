@@ -71,6 +71,10 @@ export function rotateFriendCode(getToken: TokenGetter = currentUserToken): Prom
   return request("/api/friends/me/code", { method: "POST" }, getToken);
 }
 
+export function setShareMeals(shareMeals: boolean, getToken: TokenGetter = currentUserToken): Promise<{ shareMeals: boolean }> {
+  return request("/api/friends/me/sharing", { method: "PUT", json: { shareMeals } }, getToken);
+}
+
 /** The server normalizes the code; send it as typed. */
 export function addFriendByCode(
   code: string,
