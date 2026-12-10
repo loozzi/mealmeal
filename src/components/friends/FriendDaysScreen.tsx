@@ -178,7 +178,7 @@ function DayList({ data, today }: { data: FriendDaysResponse; today: DateKey }) 
               emptyText="—"
               onToggle={() => toggle(day.date)}
               expanded={expanded}
-              controls={listId}
+              controls={expanded ? listId : undefined}
             />
             {expanded && <FriendMealList id={listId} meals={meals} />}
           </li>
