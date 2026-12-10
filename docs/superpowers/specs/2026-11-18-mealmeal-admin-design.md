@@ -36,6 +36,7 @@ Chi phí vận hành vẫn là **0 đồng**: chỉ dùng Firebase gói Spark v�
 
 - Người không phải admin đọc được số liệu, qua API hoặc trực tiếp từ Firestore.
 - Server lưu email, ảnh, mô tả hay nội dung bữa ăn vào bảng số liệu. Email chỉ được đọc từ Firebase Auth lúc admin mở trang, không ghi lại ở đâu.
+  - Từ 2026-12-10 admin xem được bữa ăn của từng người (giờ, tên bữa, tên món, gram, kcal), đọc lúc mở trang và không lưu lại: xem `2026-12-10-mealmeal-admin-meals-design.md`.
 - Ghi số liệu làm `/api/analyze` chậm hơn đáng kể, hoặc trả lỗi cho người dùng.
 - Đếm sai: một lần phân tích bị cộng hai lần, hoặc lần thử lại không được tính token.
 - Service account key lộ ra trình duyệt hoặc bị commit vào git.

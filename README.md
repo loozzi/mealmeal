@@ -95,7 +95,7 @@ Chủ dự án tự làm trên Firebase console (cần tài khoản Google của
 
 ## Trang quản trị
 
-`/admin` cho admin xem số tài khoản, người dùng hoạt động, số lượt phân tích, token, chi phí ước tính theo ngày và theo từng người (hôm nay, 7 ngày hoặc 30 ngày, theo giờ Việt Nam). Không có link trong app: mở bằng địa chỉ trực tiếp. Tài khoản admin vẫn dùng app như người thường. Người không có trong `ADMIN_EMAILS` chỉ thấy "Bạn không có quyền xem trang này."
+`/admin` cho admin xem số tài khoản, người dùng hoạt động, số lượt phân tích, token, chi phí ước tính theo ngày và theo từng người (hôm nay, 7 ngày hoặc 30 ngày, theo giờ Việt Nam). Bấm vào một người để xem 30 ngày gần nhất của họ: calories mỗi ngày so với mục tiêu, và từng bữa ăn (giờ, tên bữa, tên món, gram, kcal từng món), **bất kể** họ có bật "Cho bạn bè xem món ăn" hay không. Admin không thấy ảnh, mô tả hay ghi chú; server đọc lúc admin mở trang và không lưu lại. Không có link trong app: mở bằng địa chỉ trực tiếp. Tài khoản admin vẫn dùng app như người thường. Người không có trong `ADMIN_EMAILS` chỉ thấy "Bạn không có quyền xem trang này."
 
 Cài đặt (chủ dự án tự làm):
 
@@ -135,3 +135,4 @@ Cài đặt (chủ dự án tự làm), dùng chung service account của trang 
 - Trang quản trị: `docs/superpowers/specs/2026-11-18-mealmeal-admin-design.md`, `docs/superpowers/plans/2026-11-18-mealmeal-admin.md`
 - Bạn bè: `docs/superpowers/specs/2026-12-09-mealmeal-friends-design.md`, `docs/superpowers/plans/2026-12-09-mealmeal-friends.md`
 - Chia sẻ món ăn với bạn bè: `docs/superpowers/specs/2026-12-10-mealmeal-friend-meals-design.md`, `docs/superpowers/plans/2026-12-10-mealmeal-friend-meals.md`
+- Admin xem món ăn: `docs/superpowers/specs/2026-12-10-mealmeal-admin-meals-design.md`, `docs/superpowers/plans/2026-12-10-mealmeal-admin-meals.md`

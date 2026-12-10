@@ -8,6 +8,7 @@ Web app chụp ảnh hoặc mô tả bữa ăn để AI ước tính dinh dưỡ
 - Spec trang quản trị: `docs/superpowers/specs/2026-11-18-mealmeal-admin-design.md`; plan: `docs/superpowers/plans/2026-11-18-mealmeal-admin.md`
 - Spec bạn bè: `docs/superpowers/specs/2026-12-09-mealmeal-friends-design.md`; plan: `docs/superpowers/plans/2026-12-09-mealmeal-friends.md`
 - Spec chia sẻ món ăn với bạn bè: `docs/superpowers/specs/2026-12-10-mealmeal-friend-meals-design.md`; plan: `docs/superpowers/plans/2026-12-10-mealmeal-friend-meals.md`
+- Spec admin xem món ăn: `docs/superpowers/specs/2026-12-10-mealmeal-admin-meals-design.md`; plan: `docs/superpowers/plans/2026-12-10-mealmeal-admin-meals.md`
 
 ## Lệnh
 

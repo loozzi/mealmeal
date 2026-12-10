@@ -1,6 +1,6 @@
 # MealMeal — Admin xem món ăn của người dùng
 
-Trạng thái: đã duyệt (chủ dự án chọn "Món ăn của mọi người", 2026-12-10).
+Trạng thái: đã duyệt (chủ dự án chọn "Món ăn của mọi người", 2026-12-10), đã làm.
 
 ## 1. Mục tiêu
 
