@@ -1,7 +1,7 @@
 import { randomInt } from "node:crypto";
 import { FieldValue, Timestamp, type DocumentData, type Firestore } from "firebase-admin/firestore";
 import { addDays, type DateKey } from "@/lib/dates";
-import { friendDay, friendDayRange } from "@/lib/friend-days";
+import { friendDay, friendDayRange, friendMeals } from "@/lib/friend-days";
 import {
   FRIEND_CODE_ALPHABET,
   FRIEND_CODE_LENGTH,
@@ -94,6 +94,16 @@ export async function rotateCode(
     tx.update(ref, { code, updatedAt: FieldValue.serverTimestamp() });
     return { displayName: String(snap.get("displayName")), code };
   });
+}
+
+/** The "Cho bạn bè xem món ăn" switch; only a stored `true` counts as on. */
+export async function setShareMeals(db: Firestore, uid: string, shareMeals: boolean): Promise<{ shareMeals: boolean }> {
+  const ref = db.doc(socialPath(uid));
+  await db.runTransaction(async (tx) => {
+    if (!(await tx.get(ref)).exists) throw new FriendsError("NO_PROFILE");
+    tx.update(ref, { shareMeals, updatedAt: FieldValue.serverTimestamp() });
+  });
+  return { shareMeals };
 }
 
 /** Fixed one-minute window and a VN calendar day window. A refused attempt is not counted. */
@@ -236,15 +246,14 @@ export async function getFriendDays(
     readGoals(db, friendUid),
   ]);
   if (!profile.exists) throw new FriendsError("NOT_FRIEND");
+  const docs = meals.docs.map((m) => m.data());
+  const sharesMeals = profile.get("shareMeals") === true;
   return {
     uid: friendUid,
     displayName: String(profile.get("displayName")),
-    sharesMeals: false,
-    days: friendDayRange(
-      meals.docs.map((m) => m.data()),
-      goals,
-      to,
-      FRIEND_DAYS,
-    ),
+    sharesMeals,
+    days: friendDayRange(docs, goals, to, FRIEND_DAYS),
+    // Without the switch the key is absent, not undefined.
+    ...(sharesMeals ? { meals: friendMeals(docs, to, FRIEND_DAYS) } : {}),
   };
 }

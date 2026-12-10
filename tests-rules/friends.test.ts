@@ -12,6 +12,7 @@ import {
   removeFriend,
   rotateCode,
   saveDisplayName,
+  setShareMeals,
 } from "@/lib/server/friends";
 import type { FriendsErrorCode } from "@/lib/friends-types";
 
@@ -207,7 +208,8 @@ describe("getOverview", () => {
     expect(Object.keys(f).sort()).toEqual(["displayName", "since", "today", "uid"]);
     expect(Object.keys(f.today).sort()).toEqual(["consumed", "date", "mealCount", "mode", "target"]);
     expect(Object.keys(o).sort()).toEqual(["friends", "me"]);
-    expect(Object.keys(o.me!).sort()).toEqual(["code", "displayName"]);
+    expect(Object.keys(o.me!).sort()).toEqual(["code", "displayName", "shareMeals"]);
+    expect(o.me!.shareMeals).toBe(false);
     expect(JSON.stringify(o)).not.toContain("Cơm gà bí mật");
     expect(Number.isNaN(Date.parse(f.since))).toBe(false);
 
@@ -236,7 +238,64 @@ test("getFriendDays: 30 days newest first, NOT_FRIEND for strangers and unknown 
   expect(r.days).toHaveLength(30);
   expect(r.days[0]).toEqual({ date: TODAY, consumed: 300, mealCount: 1, target: null, mode: null });
   expect(r.days[29]).toMatchObject({ date: "2026-11-10", consumed: 100 });
-  expect(Object.keys(r).sort()).toEqual(["days", "displayName", "uid"]);
+  expect(Object.keys(r).sort()).toEqual(["days", "displayName", "sharesMeals", "uid"]);
+  expect(r.sharesMeals).toBe(false);
   await rejectsWith(getFriendDays(db, c, b, TODAY), "NOT_FRIEND");
   await rejectsWith(getFriendDays(db, a, "khong-ton-tai", TODAY), "NOT_FRIEND");
+});
+
+describe("meal sharing", () => {
+  test("setShareMeals toggles the switch; overview reflects it", async () => {
+    const a = uid();
+    await saveDisplayName(db, a, "A");
+    expect((await getOverview(db, a, TODAY)).me?.shareMeals).toBe(false);
+    expect(await setShareMeals(db, a, true)).toEqual({ shareMeals: true });
+    expect((await getOverview(db, a, TODAY)).me?.shareMeals).toBe(true);
+    expect(await setShareMeals(db, a, false)).toEqual({ shareMeals: false });
+    expect((await getOverview(db, a, TODAY)).me?.shareMeals).toBe(false);
+  });
+
+  test("setShareMeals without a profile is NO_PROFILE", async () => {
+    const a = uid();
+    await rejectsWith(setShareMeals(db, a, true), "NO_PROFILE");
+    expect(await data(`social/${a}`)).toBeUndefined();
+  });
+
+  test("getFriendDays returns meals only while the friend shares", async () => {
+    const [a, b] = [uid(), uid()];
+    await friends(a, b);
+    await db.doc(`users/${b}/meals/m1`).set({
+      id: "m1",
+      date: TODAY,
+      time: "07:30",
+      title: "Bữa sáng",
+      description: "secret",
+      notes: "ghi chú riêng",
+      hasPhoto: true,
+      items: [{ id: "i", name: "Phở", grams: 200, per100: { kcal: 100, carbs: 1, protein: 2, fat: 3, fiber: 4 } }],
+    });
+
+    let r = await getFriendDays(db, a, b, TODAY);
+    expect(r.sharesMeals).toBe(false);
+    expect("meals" in r).toBe(false);
+
+    await db.doc(`social/${b}`).update({ shareMeals: "yes" });
+    r = await getFriendDays(db, a, b, TODAY);
+    expect(r.sharesMeals).toBe(false);
+    expect("meals" in r).toBe(false);
+    expect((await getOverview(db, b, TODAY)).me?.shareMeals).toBe(false);
+
+    await setShareMeals(db, b, true);
+    r = await getFriendDays(db, a, b, TODAY);
+    expect(r.sharesMeals).toBe(true);
+    expect(r.meals).toEqual({
+      [TODAY]: [{ time: "07:30", title: "Bữa sáng", kcal: 200, items: [{ name: "Phở", grams: 200, kcal: 200 }] }],
+    });
+    expect(JSON.stringify(r)).not.toMatch(/secret|ghi chú riêng|per100|hasPhoto/);
+    expect((await getOverview(db, a, TODAY)).friends[0]).not.toHaveProperty("meals");
+
+    await setShareMeals(db, b, false);
+    r = await getFriendDays(db, a, b, TODAY);
+    expect("meals" in r).toBe(false);
+  });
 });
