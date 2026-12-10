@@ -10,6 +10,7 @@ import { todayKey, type DateKey } from "@/lib/dates";
 import { formatFriendDayLabel } from "@/lib/format";
 import { FriendsClientError, fetchFriendDays, friendsErrorMessage, removeFriend } from "@/lib/friends-client";
 import type { FriendDaysResponse } from "@/lib/friends-types";
+import { FriendMealList } from "./FriendMealList";
 import { FriendRow } from "./FriendRow";
 
 const SKELETON = "animate-pulse rounded-md bg-line/70 motion-reduce:animate-none";
@@ -113,13 +114,11 @@ export function FriendDaysScreen() {
           <h2 id="days-heading" className="text-[15px] font-semibold">
             30 ngày gần nhất
           </h2>
-          <ul className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
-            {data.days.map((day) => (
-              <li key={day.date}>
-                <FriendRow label={formatFriendDayLabel(day.date, result.today)} day={day} emptyText="—" />
-              </li>
-            ))}
-          </ul>
+          {!data.sharesMeals && (
+            <p className="mt-1 text-[13px] text-muted">{data.displayName} chưa bật cho bạn bè xem món ăn.</p>
+          )}
+          {/* Keyed by load: every reload starts with all days closed. */}
+          <DayList key={result.nonce} data={data} today={result.today} />
           <p className="mt-2 text-[13px] text-muted">Số liệu do AI ước tính và người dùng tự ghi.</p>
         </section>
         <div className="flex flex-col gap-2 border-t border-line pt-5">
@@ -146,5 +145,45 @@ export function FriendDaysScreen() {
       <PageHeader title={name ?? "Bạn bè"} backHref="/friends" />
       <main className={MAIN}>{content}</main>
     </>
+  );
+}
+
+function DayList({ data, today }: { data: FriendDaysResponse; today: DateKey }) {
+  const [open, setOpen] = useState<ReadonlySet<DateKey>>(() => new Set());
+  const toggle = (date: DateKey) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(date)) next.add(date);
+      return next;
+    });
+  return (
+    <ul className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+      {data.days.map((day) => {
+        const meals = data.meals?.[day.date];
+        const label = formatFriendDayLabel(day.date, today);
+        if (!meals) {
+          return (
+            <li key={day.date}>
+              <FriendRow label={label} day={day} emptyText="—" />
+            </li>
+          );
+        }
+        const listId = `meals-${day.date}`;
+        const expanded = open.has(day.date);
+        return (
+          <li key={day.date}>
+            <FriendRow
+              label={label}
+              day={day}
+              emptyText="—"
+              onToggle={() => toggle(day.date)}
+              expanded={expanded}
+              controls={listId}
+            />
+            {expanded && <FriendMealList id={listId} meals={meals} />}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

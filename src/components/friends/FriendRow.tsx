@@ -24,10 +24,14 @@ type Props = {
   day: FriendDay;
   href?: string;
   emptyText?: string;
+  /** With `onToggle` the row is a disclosure button for the element `controls`. */
+  onToggle?: () => void;
+  expanded?: boolean;
+  controls?: string;
 };
 
 /** One line: status circle, label, kcal eaten against the goal. A link when `href` is given. */
-export function FriendRow({ label, day, href, emptyText = "Chưa ghi bữa nào" }: Props) {
+export function FriendRow({ label, day, href, emptyText = "Chưa ghi bữa nào", onToggle, expanded = false, controls }: Props) {
   const body = (
     <>
       <DayCircle status={friendStatus(day)} size={28} />
@@ -38,13 +42,24 @@ export function FriendRow({ label, day, href, emptyText = "Chưa ghi bữa nào"
     </>
   );
   const row = "flex min-h-12 items-center gap-3 px-4 py-2";
+  const chevron = (className = "") => (
+    <svg aria-hidden viewBox="0 0 24 24" className={`-mr-1 size-5 shrink-0 text-muted ${className}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 5l7 7-7 7" />
+    </svg>
+  );
+  if (onToggle) {
+    return (
+      <button type="button" aria-expanded={expanded} aria-controls={controls} onClick={onToggle} className={`${row} w-full text-left active:bg-line/60`}>
+        {body}
+        {chevron(`transition-transform motion-reduce:transition-none ${expanded ? "rotate-90" : ""}`)}
+      </button>
+    );
+  }
   if (!href) return <div className={row}>{body}</div>;
   return (
     <Link href={href} className={`${row} active:bg-line/60`}>
       {body}
-      <svg aria-hidden viewBox="0 0 24 24" className="-mr-1 size-5 shrink-0 text-muted" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 5l7 7-7 7" />
-      </svg>
+      {chevron()}
     </Link>
   );
 }
