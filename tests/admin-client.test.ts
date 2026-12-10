@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchAdminStats } from "@/lib/admin-client";
+import { fetchAdminStats, fetchAdminUserDays } from "@/lib/admin-client";
 
 const res = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
 const fetchMock = vi.fn();
@@ -64,5 +64,21 @@ describe("fetchAdminStats", () => {
   it("gives UNAUTHENTICATED without calling fetch when there is no token", async () => {
     await expect(fetchAdminStats("7d", async () => null)).rejects.toMatchObject({ code: "UNAUTHENTICATED" });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("fetchAdminUserDays", () => {
+  it("sends the encoded uid, the day and the token", async () => {
+    const days = { uid: "a b", email: null, days: [], meals: {} };
+    fetchMock.mockResolvedValueOnce(res(200, days));
+    await expect(fetchAdminUserDays("a b", "2026-12-10", async () => "t0")).resolves.toEqual(days);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("/api/admin/user-days?uid=a%20b&to=2026-12-10");
+    expect(new Headers(init.headers).get("authorization")).toBe("Bearer t0");
+  });
+
+  it("maps errors like the stats call", async () => {
+    fetchMock.mockResolvedValueOnce(res(400, { error: { code: "INVALID_INPUT", message: "x" } }));
+    await expect(fetchAdminUserDays("u", "2026-12-10", async () => "t")).rejects.toMatchObject({ code: "INVALID_INPUT" });
   });
 });

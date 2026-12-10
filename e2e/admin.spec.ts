@@ -1,5 +1,5 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
-import { addMeal, onboard, signIn, trackErrors, uniqueEmail } from "./helpers";
+import { addMeal, checkNarrowLayout, onboard, signIn, trackErrors, uniqueEmail } from "./helpers";
 
 test.use({ timezoneId: "Asia/Ho_Chi_Minh" });
 
@@ -64,6 +64,21 @@ test("admin sees per-user cost for each range", async ({ page, request }) => {
   await page.getByRole("button", { name: "30 ngày" }).click();
   await expect(card).toContainText("$0,9000");
   await expect(page).toHaveURL(/[?&]range=30d/);
+
+  // The admin opens a user and sees each meal, without that user turning on meal sharing.
+  await card.getByRole("link").click();
+  await expect(page).toHaveURL(/\/admin\/user\?uid=/);
+  await expect(page.getByRole("heading", { name: email })).toBeVisible();
+  const days = page.locator('section[aria-labelledby="days-heading"] > ul > li');
+  await expect(days).toHaveCount(30);
+  await expect(days.first()).toContainText("Hôm nay");
+  const today = days.first().getByRole("button");
+  await today.click();
+  await expect(today).toHaveAttribute("aria-expanded", "true");
+  await expect(days.first()).toContainText("Phở bò");
+  await expect(days.first()).toContainText("Cơm trắng · 200 g");
+  await expect(days.first()).toContainText("Gà áp chảo · 150 g");
+  await checkNarrowLayout(page);
 
   expect(errors).toEqual([]);
 });

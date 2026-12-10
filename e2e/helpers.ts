@@ -110,3 +110,19 @@ export async function signOut(page: Page): Promise<void> {
   await page.getByRole("dialog").getByRole("button", { name: "Đăng xuất" }).click();
   await expect(page).toHaveURL(/\/login$/);
 }
+
+/** At 360px wide: nothing scrolls sideways and every visible button or link is at least 44×44. */
+export async function checkNarrowLayout(page: Page) {
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 360, height: size?.height ?? 800 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  const small = await page.evaluate(() =>
+    [...document.querySelectorAll("main button, main a, header button, header a")]
+      .map((el) => ({ el, r: el.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44))
+      .map(({ el, r }) => `${el.textContent?.trim() || el.getAttribute("aria-label")} ${r.width}×${r.height}`),
+  );
+  expect(small).toEqual([]);
+  if (size) await page.setViewportSize(size);
+}

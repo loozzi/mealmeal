@@ -1,5 +1,5 @@
 import { devices, expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
-import { addMeal, onboard, signIn, trackErrors, uniqueEmail } from "./helpers";
+import { addMeal, checkNarrowLayout, onboard, signIn, trackErrors, uniqueEmail } from "./helpers";
 
 const opened: BrowserContext[] = [];
 test.afterEach(async () => {
@@ -10,22 +10,6 @@ async function device(browser: Browser, baseURL: string | undefined): Promise<Pa
   const context = await browser.newContext({ ...devices["Pixel 7"], baseURL });
   opened.push(context);
   return context.newPage();
-}
-
-/** At 360px wide: nothing scrolls sideways and every visible button or link is at least 44×44. */
-async function checkNarrowLayout(page: Page) {
-  const size = page.viewportSize();
-  await page.setViewportSize({ width: 360, height: size?.height ?? 800 });
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
-  const small = await page.evaluate(() =>
-    [...document.querySelectorAll("main button, main a, header button, header a")]
-      .map((el) => ({ el, r: el.getBoundingClientRect() }))
-      .filter(({ r }) => r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44))
-      .map(({ el, r }) => `${el.textContent?.trim() || el.getAttribute("aria-label")} ${r.width}×${r.height}`),
-  );
-  expect(small).toEqual([]);
-  if (size) await page.setViewportSize(size);
 }
 
 const CODE_RE = /^[2-9A-HJ-NP-Z]{3}-[2-9A-HJ-NP-Z]{3}$/;
