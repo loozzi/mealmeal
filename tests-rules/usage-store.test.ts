@@ -3,7 +3,7 @@ import { getAdmin } from "@/lib/server/firebase-admin";
 import { recordUsage } from "@/lib/server/usage-store";
 
 // Runs against the Firestore emulator started by `npm run test:rules` (FIRESTORE_EMULATOR_HOST is set by it).
-const tally = { aiCalls: 1, inputTokens: 100, outputTokens: 20, missingUsage: 0 };
+const tally = { aiCalls: 1, inputTokens: 100, outputTokens: 20, missingUsage: 0, items: 2, dbItems: 1 };
 const dailyPath = "usageDaily/2026-11-18_u1";
 const totalsPath = "usageTotals/u1";
 

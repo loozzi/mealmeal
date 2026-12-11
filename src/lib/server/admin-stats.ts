@@ -14,11 +14,11 @@ export type RawStats = {
 };
 
 const COUNT_KEYS = [
-  "requests", "ok", "notFood", "failed", "rateLimited", "aiCalls", "inputTokens", "outputTokens", "missingUsage",
+  "requests", "ok", "notFood", "failed", "rateLimited", "aiCalls", "inputTokens", "outputTokens", "missingUsage", "items", "dbItems",
 ] as const satisfies readonly (keyof UsageCounts)[];
 
 function zeroCounts(): UsageCounts {
-  return { requests: 0, ok: 0, notFood: 0, failed: 0, rateLimited: 0, aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0 };
+  return { requests: 0, ok: 0, notFood: 0, failed: 0, rateLimited: 0, aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0, items: 0, dbItems: 0 };
 }
 
 function addInto(target: UsageCounts, source: UsageCounts) {

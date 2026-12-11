@@ -3,7 +3,7 @@ import type { UsageCounts } from "@/lib/admin-types";
 import { buildStats, type RawStats } from "@/lib/server/admin-stats";
 
 const zero: UsageCounts = {
-  requests: 0, ok: 0, notFood: 0, failed: 0, rateLimited: 0, aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0,
+  requests: 0, ok: 0, notFood: 0, failed: 0, rateLimited: 0, aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0, items: 0, dbItems: 0,
 };
 const now = new Date("2026-11-18T03:00:00Z");
 const price = { inputPer1M: 0.1, outputPer1M: 0.4 };
@@ -14,7 +14,7 @@ const raw: RawStats = {
     { uid: "B", email: "b@example.com", createdAt: "2026-10-01T00:00:00.000Z", lastSignInAt: null },
   ],
   daily: [
-    { ...zero, date: "2026-11-18", uid: "A", requests: 3, ok: 2, notFood: 1, aiCalls: 4, inputTokens: 1_000_000, outputTokens: 500_000 },
+    { ...zero, date: "2026-11-18", uid: "A", requests: 3, ok: 2, notFood: 1, aiCalls: 4, inputTokens: 1_000_000, outputTokens: 500_000, items: 5, dbItems: 3 },
     { ...zero, date: "2026-11-12", uid: "A", inputTokens: 2_000_000 },
     { ...zero, date: "2026-11-17", uid: "ghost", requests: 1, outputTokens: 1_000_000 },
   ],
@@ -45,6 +45,8 @@ describe("buildStats", () => {
     expect(stats.totals.newAccounts).toBe(1);
     expect(stats.totals.activeUsers).toBe(3);
     expect(stats.totals.meals).toBe(2);
+    expect(stats.totals.items).toBe(5);
+    expect(stats.totals.dbItems).toBe(3);
   });
 
   it("orders users by cost and keeps users missing from Auth", () => {

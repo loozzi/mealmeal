@@ -1,13 +1,23 @@
 import type { UsageCounts } from "@/lib/admin-types";
 import type { ApiErrorCode } from "@/lib/types";
 
-/** AI calls and tokens spent while serving one /api/analyze request. */
-export type UsageTally = { aiCalls: number; inputTokens: number; outputTokens: number; missingUsage: number };
+/**
+ * AI calls and tokens spent while serving one /api/analyze request, plus how many items the result
+ * had and how many took their numbers from the nutrition table (nutrition DB design §6).
+ */
+export type UsageTally = {
+  aiCalls: number;
+  inputTokens: number;
+  outputTokens: number;
+  missingUsage: number;
+  items: number;
+  dbItems: number;
+};
 
 export type UsageOutcome = "ok" | "notFood" | "failed" | "rateLimited" | "invalid";
 
 export function newTally(): UsageTally {
-  return { aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0 };
+  return { aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0, items: 0, dbItems: 0 };
 }
 
 /** Which counter a request result goes into. `null` means the request is not recorded (no known user). */
@@ -41,5 +51,8 @@ export function usageIncrements(outcome: UsageOutcome, tally: UsageTally): Usage
     inputTokens: tally.inputTokens,
     outputTokens: tally.outputTokens,
     missingUsage: tally.missingUsage,
+    // Items count only for a result the user got.
+    items: outcome === "ok" ? tally.items : 0,
+    dbItems: outcome === "ok" ? tally.dbItems : 0,
   };
 }

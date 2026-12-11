@@ -13,6 +13,9 @@ export type UsageCounts = {
   inputTokens: number;
   outputTokens: number;
   missingUsage: number;
+  /** Items in successful analyses, and how many of them used the nutrition table. */
+  items: number;
+  dbItems: number;
 };
 
 export type StatsRange = "today" | "7d" | "30d";

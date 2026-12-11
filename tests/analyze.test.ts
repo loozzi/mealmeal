@@ -109,13 +109,13 @@ describe("analyzeMeal", () => {
 
 describe("analyzeMeal token tally", () => {
   const withUsage = (content: string | null, usage: unknown) => ({ ...reply(content), usage });
-  const fresh = () => ({ aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0 });
+  const fresh = () => ({ aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0, items: 0, dbItems: 0 });
 
   it("counts one call and its tokens on success", async () => {
     const tally = fresh();
     const create = vi.fn().mockResolvedValue(withUsage(JSON.stringify(good), { prompt_tokens: 100, completion_tokens: 20 }));
     await analyzeMeal({ text: "cơm gà" }, cfg(create), tally);
-    expect(tally).toEqual({ aiCalls: 1, inputTokens: 100, outputTokens: 20, missingUsage: 0 });
+    expect(tally).toEqual({ aiCalls: 1, inputTokens: 100, outputTokens: 20, missingUsage: 0, items: 1, dbItems: 0 });
   });
 
   it("counts both calls when the first output is unusable", async () => {
@@ -125,7 +125,7 @@ describe("analyzeMeal token tally", () => {
       .mockResolvedValueOnce(withUsage("rác", { prompt_tokens: 50, completion_tokens: 5 }))
       .mockResolvedValueOnce(withUsage(JSON.stringify(good), { prompt_tokens: 100, completion_tokens: 20 }));
     await analyzeMeal({ text: "cơm gà" }, cfg(create), tally);
-    expect(tally).toEqual({ aiCalls: 2, inputTokens: 150, outputTokens: 25, missingUsage: 0 });
+    expect(tally).toEqual({ aiCalls: 2, inputTokens: 150, outputTokens: 25, missingUsage: 0, items: 1, dbItems: 0 });
   });
 
   it("still counts tokens when the answer is NOT_FOOD", async () => {
@@ -133,7 +133,7 @@ describe("analyzeMeal token tally", () => {
     const notFood = { ...good, is_food: false, items: [] };
     const create = vi.fn().mockResolvedValue(withUsage(JSON.stringify(notFood), { prompt_tokens: 30, completion_tokens: 3 }));
     await expect(analyzeMeal({ text: "cái ghế" }, cfg(create), tally)).rejects.toMatchObject({ code: "NOT_FOOD" });
-    expect(tally).toEqual({ aiCalls: 1, inputTokens: 30, outputTokens: 3, missingUsage: 0 });
+    expect(tally).toEqual({ aiCalls: 1, inputTokens: 30, outputTokens: 3, missingUsage: 0, items: 0, dbItems: 0 });
   });
 
   it("does not count calls that threw", async () => {
@@ -147,13 +147,42 @@ describe("analyzeMeal token tally", () => {
     const tally = fresh();
     const create = vi.fn().mockResolvedValue(reply(JSON.stringify(good)));
     await analyzeMeal({ text: "cơm gà" }, cfg(create), tally);
-    expect(tally).toEqual({ aiCalls: 1, inputTokens: 0, outputTokens: 0, missingUsage: 1 });
+    expect(tally).toEqual({ aiCalls: 1, inputTokens: 0, outputTokens: 0, missingUsage: 1, items: 1, dbItems: 0 });
   });
 
   it("treats non-numeric usage as missing", async () => {
     const tally = fresh();
     const create = vi.fn().mockResolvedValue(withUsage(JSON.stringify(good), { prompt_tokens: "x", completion_tokens: 20 }));
     await analyzeMeal({ text: "cơm gà" }, cfg(create), tally);
-    expect(tally).toEqual({ aiCalls: 1, inputTokens: 0, outputTokens: 0, missingUsage: 1 });
+    expect(tally).toEqual({ aiCalls: 1, inputTokens: 0, outputTokens: 0, missingUsage: 1, items: 1, dbItems: 0 });
+  });
+});
+
+describe("analyzeMeal with the nutrition table", () => {
+  const fresh = () => ({ aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0, items: 0, dbItems: 0 });
+  const withId = (food_id: unknown) => ({ ...good, items: [{ ...good.items[0], food_id }, { ...good.items[0], name: "Gà" }] });
+
+  it("uses table numbers for a matched food_id and counts items", async () => {
+    const tally = fresh();
+    const create = vi.fn().mockResolvedValue(reply(JSON.stringify(withId("com_trang"))));
+    const r = await analyzeMeal({ text: "cơm gà" }, cfg(create), tally);
+    expect(r.items[0].kcal).toBe(260); // 130 kcal/100 g × 200 g
+    expect(r.items[0].carbs_g).toBeCloseTo(56.34);
+    expect(r.items[0]).not.toHaveProperty("food_id");
+    expect(tally).toMatchObject({ items: 2, dbItems: 1 });
+  });
+
+  it("accepts json_object output without food_id", async () => {
+    const create = vi.fn().mockResolvedValue(reply(JSON.stringify(good)));
+    const r = await analyzeMeal({ text: "cơm gà" }, cfg(create, "json_object"));
+    expect(r.items[0].carbs_g).toBe(57);
+  });
+
+  it("treats a non-string food_id as no match", async () => {
+    const tally = fresh();
+    const create = vi.fn().mockResolvedValue(reply(JSON.stringify(withId(123))));
+    const r = await analyzeMeal({ text: "cơm gà" }, cfg(create), tally);
+    expect(r.items[0].carbs_g).toBe(57);
+    expect(tally).toMatchObject({ items: 2, dbItems: 0 });
   });
 });

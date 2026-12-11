@@ -2,6 +2,7 @@ import { APIConnectionTimeoutError } from "openai";
 import { mealAnalysisJsonSchema, modelOutputSchema, type AnalyzeRequest, type MealAnalysis } from "@/lib/schema";
 import type { ApiErrorCode } from "@/lib/types";
 import type { AiConfig, ChatClient } from "./ai-config";
+import { applyFoods } from "./foods";
 import { DEFAULT_USER_TEXT, JSON_OBJECT_SUFFIX, SYSTEM_PROMPT } from "./prompt";
 import type { UsageTally } from "./usage";
 
@@ -88,7 +89,12 @@ export async function analyzeMeal(input: AnalyzeRequest, config: AiConfig, tally
     if (!output) continue; // unusable output: ask the model once more
 
     if (!output.is_food || output.items.length === 0) throw new AnalyzeError("NOT_FOOD");
-    return { title: output.title, items: output.items, confidence: output.confidence, notes: output.notes };
+    const { items, matched } = applyFoods(output.items);
+    if (tally) {
+      tally.items += items.length;
+      tally.dbItems += matched;
+    }
+    return { title: output.title, items, confidence: output.confidence, notes: output.notes };
   }
 
   throw new AnalyzeError("AI_ERROR");

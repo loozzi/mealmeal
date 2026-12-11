@@ -35,6 +35,13 @@ const clipped = (max: number) => z.string().transform((s) => s.trim().slice(0, m
 
 const gram = lenientNumber(z.number().min(0).max(1000));
 
+// A catalog id from src/data/foods.json, or null. Anything else (missing, empty, wrong type) means
+// "no match" and never fails the whole result (nutrition DB design §4.1).
+const foodId = z.preprocess(
+  (v) => (typeof v === "string" && v.trim() !== "" ? v.trim() : null),
+  z.string().nullable(),
+);
+
 const modelItemSchema = z.object({
   name: clipped(NAME_MAX).pipe(z.string().min(1)),
   grams: lenientNumber(z.number().gt(0).max(5000)),
@@ -43,7 +50,10 @@ const modelItemSchema = z.object({
   protein_g: gram,
   fat_g: gram,
   fiber_g: gram,
+  food_id: foodId,
 });
+
+export type ModelItem = z.infer<typeof modelItemSchema>;
 
 const confidenceSchema = z.enum(["low", "medium", "high"]);
 
@@ -103,7 +113,7 @@ export const mealAnalysisJsonSchema = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["name", "grams", "kcal", "carbs_g", "protein_g", "fat_g", "fiber_g"],
+        required: ["name", "grams", "kcal", "carbs_g", "protein_g", "fat_g", "fiber_g", "food_id"],
         properties: {
           name: { type: "string" },
           grams: num,
@@ -112,6 +122,8 @@ export const mealAnalysisJsonSchema = {
           protein_g: num,
           fat_g: num,
           fiber_g: num,
+          // Not an enum: the catalog is longer than strict mode's enum limits (nutrition DB design §4.1).
+          food_id: { type: ["string", "null"] },
         },
       },
     },

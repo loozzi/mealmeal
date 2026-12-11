@@ -5,7 +5,7 @@ import type { RawAccount, RawStats } from "./admin-stats";
 import type { AdminHandles } from "./firebase-admin";
 
 const COUNT_KEYS: (keyof UsageCounts)[] = [
-  "requests", "ok", "notFood", "failed", "rateLimited", "aiCalls", "inputTokens", "outputTokens", "missingUsage",
+  "requests", "ok", "notFood", "failed", "rateLimited", "aiCalls", "inputTokens", "outputTokens", "missingUsage", "items", "dbItems",
 ];
 const MEAL_COUNT_CONCURRENCY = 10;
 

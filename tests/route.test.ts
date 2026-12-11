@@ -166,7 +166,7 @@ describe("POST /api/analyze", () => {
 describe("usage recording", () => {
   const withUsage = (content: string, p: number, c: number) => ({ ...reply(content), usage: { prompt_tokens: p, completion_tokens: c } });
   const settle = () => Promise.all(mocks.afterRuns);
-  const zero = { aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0 };
+  const zero = { aiCalls: 0, inputTokens: 0, outputTokens: 0, missingUsage: 0, items: 0, dbItems: 0 };
 
   it("records an OK analysis with its tokens", async () => {
     mocks.create.mockResolvedValue(withUsage(JSON.stringify(good), 100, 20));
@@ -174,7 +174,7 @@ describe("usage recording", () => {
     await settle();
     expect(mocks.record).toHaveBeenCalledTimes(1);
     expect(mocks.record).toHaveBeenCalledWith(
-      "u1", "ok", { aiCalls: 1, inputTokens: 100, outputTokens: 20, missingUsage: 0 }, expect.any(Date),
+      "u1", "ok", { aiCalls: 1, inputTokens: 100, outputTokens: 20, missingUsage: 0, items: 1, dbItems: 0 }, expect.any(Date),
     );
   });
 
@@ -182,14 +182,14 @@ describe("usage recording", () => {
     mocks.create.mockResolvedValue(withUsage(JSON.stringify({ ...good, is_food: false, items: [] }), 30, 3));
     await post(validBody);
     await settle();
-    expect(mocks.record).toHaveBeenCalledWith("u1", "notFood", { aiCalls: 1, inputTokens: 30, outputTokens: 3, missingUsage: 0 }, expect.any(Date));
+    expect(mocks.record).toHaveBeenCalledWith("u1", "notFood", { aiCalls: 1, inputTokens: 30, outputTokens: 3, missingUsage: 0, items: 0, dbItems: 0 }, expect.any(Date));
   });
 
   it("records a failure after two unusable answers", async () => {
     mocks.create.mockResolvedValue(withUsage("rác", 10, 1));
     await post(validBody);
     await settle();
-    expect(mocks.record).toHaveBeenCalledWith("u1", "failed", { aiCalls: 2, inputTokens: 20, outputTokens: 2, missingUsage: 0 }, expect.any(Date));
+    expect(mocks.record).toHaveBeenCalledWith("u1", "failed", { aiCalls: 2, inputTokens: 20, outputTokens: 2, missingUsage: 0, items: 0, dbItems: 0 }, expect.any(Date));
   });
 
   it("records a rate-limited request with no AI calls", async () => {

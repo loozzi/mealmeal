@@ -69,6 +69,12 @@ function Overview({ stats }: { stats: AdminStats }) {
         </Tile>
       </div>
       <p className="text-sm tabular-nums">Bữa ăn đã ghi: {formatInt(t.meals)}</p>
+      <p className="text-sm tabular-nums">
+        Món khớp bảng dinh dưỡng:{" "}
+        {t.items === 0
+          ? "chưa có"
+          : `${formatInt(t.dbItems)} / ${formatInt(t.items)} (${formatInt((t.dbItems / t.items) * 100)}%)`}
+      </p>
     </>
   );
 }

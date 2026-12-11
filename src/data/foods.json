@@ -1,0 +1,2180 @@
+{
+  "source": "USDA FoodData Central (SR Legacy), CC0",
+  "generatedAt": "2026-12-11",
+  "foods": [
+    {
+      "id": "com_trang",
+      "name": "Cơm trắng",
+      "fdcId": 168878,
+      "per100": {
+        "kcal": 130,
+        "carbs": 28.17,
+        "protein": 2.69,
+        "fat": 0.28,
+        "fiber": 0.4
+      }
+    },
+    {
+      "id": "com_gao_lut",
+      "name": "Cơm gạo lứt",
+      "fdcId": 169704,
+      "per100": {
+        "kcal": 123,
+        "carbs": 25.58,
+        "protein": 2.74,
+        "fat": 0.97,
+        "fiber": 1.6
+      }
+    },
+    {
+      "id": "xoi_nep",
+      "name": "Xôi / cơm nếp (gạo nếp nấu chín)",
+      "fdcId": 169711,
+      "per100": {
+        "kcal": 97,
+        "carbs": 21.09,
+        "protein": 2.02,
+        "fat": 0.19,
+        "fiber": 1
+      }
+    },
+    {
+      "id": "com_chien",
+      "name": "Cơm chiên (không thịt)",
+      "fdcId": 167668,
+      "per100": {
+        "kcal": 174,
+        "carbs": 32.79,
+        "protein": 4.05,
+        "fat": 2.96,
+        "fiber": 1.1
+      }
+    },
+    {
+      "id": "bun_pho",
+      "name": "Bún / bánh phở / hủ tiếu (sợi gạo đã nấu)",
+      "fdcId": 168914,
+      "per100": {
+        "kcal": 108,
+        "carbs": 24.01,
+        "protein": 1.79,
+        "fat": 0.2,
+        "fiber": 1
+      }
+    },
+    {
+      "id": "mi_trung",
+      "name": "Mì trứng (sợi đã luộc)",
+      "fdcId": 168919,
+      "per100": {
+        "kcal": 138,
+        "carbs": 25.16,
+        "protein": 4.54,
+        "fat": 2.07,
+        "fiber": 1.2
+      }
+    },
+    {
+      "id": "mi_goi_kho",
+      "name": "Mì gói (vắt mì khô chưa nấu)",
+      "fdcId": 171177,
+      "per100": {
+        "kcal": 440,
+        "carbs": 60.26,
+        "protein": 10.17,
+        "fat": 17.59,
+        "fiber": 2.9
+      }
+    },
+    {
+      "id": "mi_y",
+      "name": "Mì Ý / nui (đã luộc)",
+      "fdcId": 169737,
+      "per100": {
+        "kcal": 158,
+        "carbs": 30.86,
+        "protein": 5.8,
+        "fat": 0.93,
+        "fiber": 1.8
+      }
+    },
+    {
+      "id": "banh_mi_trang",
+      "name": "Bánh mì sandwich trắng",
+      "fdcId": 174924,
+      "per100": {
+        "kcal": 266,
+        "carbs": 49.42,
+        "protein": 8.85,
+        "fat": 3.33,
+        "fiber": 2.7
+      }
+    },
+    {
+      "id": "banh_mi_que",
+      "name": "Bánh mì Pháp / vỏ bánh mì Việt",
+      "fdcId": 172675,
+      "per100": {
+        "kcal": 272,
+        "carbs": 51.88,
+        "protein": 10.75,
+        "fat": 2.42,
+        "fiber": 2.2
+      }
+    },
+    {
+      "id": "banh_mi_nguyen_cam",
+      "name": "Bánh mì nguyên cám",
+      "fdcId": 172688,
+      "per100": {
+        "kcal": 252,
+        "carbs": 42.71,
+        "protein": 12.45,
+        "fat": 3.5,
+        "fiber": 6
+      }
+    },
+    {
+      "id": "vo_banh_hamburger",
+      "name": "Vỏ bánh hamburger / hotdog",
+      "fdcId": 172796,
+      "per100": {
+        "kcal": 279,
+        "carbs": 50.12,
+        "protein": 9.77,
+        "fat": 3.91,
+        "fiber": 1.8
+      }
+    },
+    {
+      "id": "khoai_lang_luoc",
+      "name": "Khoai lang luộc",
+      "fdcId": 168484,
+      "per100": {
+        "kcal": 76,
+        "carbs": 17.72,
+        "protein": 1.37,
+        "fat": 0.14,
+        "fiber": 2.5
+      }
+    },
+    {
+      "id": "khoai_lang_nuong",
+      "name": "Khoai lang nướng",
+      "fdcId": 168483,
+      "per100": {
+        "kcal": 90,
+        "carbs": 20.71,
+        "protein": 2.01,
+        "fat": 0.15,
+        "fiber": 3.3
+      }
+    },
+    {
+      "id": "khoai_tay_luoc",
+      "name": "Khoai tây luộc",
+      "fdcId": 170440,
+      "per100": {
+        "kcal": 86,
+        "carbs": 20.01,
+        "protein": 1.71,
+        "fat": 0.1,
+        "fiber": 1.8
+      }
+    },
+    {
+      "id": "khoai_tay_chien",
+      "name": "Khoai tây chiên (kiểu cửa hàng)",
+      "fdcId": 170698,
+      "per100": {
+        "kcal": 312,
+        "carbs": 41.44,
+        "protein": 3.43,
+        "fat": 14.73,
+        "fiber": 3.8
+      }
+    },
+    {
+      "id": "khoai_tay_nghien",
+      "name": "Khoai tây nghiền (sữa và bơ)",
+      "fdcId": 168555,
+      "per100": {
+        "kcal": 113,
+        "carbs": 16.81,
+        "protein": 1.86,
+        "fat": 4.22,
+        "fiber": 1.5
+      }
+    },
+    {
+      "id": "ngo_luoc",
+      "name": "Ngô / bắp luộc",
+      "fdcId": 169999,
+      "per100": {
+        "kcal": 96,
+        "carbs": 20.98,
+        "protein": 3.41,
+        "fat": 1.5,
+        "fiber": 2.4
+      }
+    },
+    {
+      "id": "khoai_mon",
+      "name": "Khoai môn nấu chín",
+      "fdcId": 168486,
+      "per100": {
+        "kcal": 142,
+        "carbs": 34.6,
+        "protein": 0.52,
+        "fat": 0.11,
+        "fiber": 5.1
+      }
+    },
+    {
+      "id": "chao_yen_mach",
+      "name": "Yến mạch nấu với nước",
+      "fdcId": 173905,
+      "per100": {
+        "kcal": 71,
+        "carbs": 12,
+        "protein": 2.54,
+        "fat": 1.52,
+        "fiber": 1.7
+      }
+    },
+    {
+      "id": "yen_mach_kho",
+      "name": "Yến mạch khô (chưa nấu)",
+      "fdcId": 173904,
+      "per100": {
+        "kcal": 379,
+        "carbs": 67.7,
+        "protein": 13.15,
+        "fat": 6.52,
+        "fiber": 10.1
+      }
+    },
+    {
+      "id": "thit_heo_nac",
+      "name": "Thịt heo nạc (thăn) nấu chín",
+      "fdcId": 168233,
+      "per100": {
+        "kcal": 209,
+        "carbs": 0,
+        "protein": 28.62,
+        "fat": 9.63,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "thit_heo_xay",
+      "name": "Thịt heo xay nấu chín",
+      "fdcId": 167903,
+      "per100": {
+        "kcal": 297,
+        "carbs": 0,
+        "protein": 25.69,
+        "fat": 20.77,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "suon_heo_nuong",
+      "name": "Sườn heo nướng / quay",
+      "fdcId": 169178,
+      "per100": {
+        "kcal": 361,
+        "carbs": 0,
+        "protein": 20.89,
+        "fat": 30.86,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "suon_heo_om",
+      "name": "Sườn heo om / kho / ram",
+      "fdcId": 167854,
+      "per100": {
+        "kcal": 397,
+        "carbs": 0,
+        "protein": 29.06,
+        "fat": 30.3,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "thit_vai_heo",
+      "name": "Thịt nạc vai heo cả mỡ nấu chín",
+      "fdcId": 167844,
+      "per100": {
+        "kcal": 292,
+        "carbs": 0,
+        "protein": 23.28,
+        "fat": 21.39,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "thit_dui_heo",
+      "name": "Thịt đùi heo cả mỡ nấu chín",
+      "fdcId": 167815,
+      "per100": {
+        "kcal": 209,
+        "carbs": 0,
+        "protein": 27.03,
+        "fat": 10.32,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_uc_luoc",
+      "name": "Ức gà luộc / hấp (bỏ da)",
+      "fdcId": 171478,
+      "per100": {
+        "kcal": 151,
+        "carbs": 0,
+        "protein": 28.98,
+        "fat": 3.03,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_uc_nuong",
+      "name": "Ức gà nướng / áp chảo (bỏ da)",
+      "fdcId": 171477,
+      "per100": {
+        "kcal": 165,
+        "carbs": 0,
+        "protein": 31.02,
+        "fat": 3.57,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_uc_chien",
+      "name": "Ức gà chiên không tẩm bột (bỏ da)",
+      "fdcId": 171078,
+      "per100": {
+        "kcal": 187,
+        "carbs": 0.51,
+        "protein": 33.44,
+        "fat": 4.71,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_dui_luoc",
+      "name": "Đùi gà luộc (cả da)",
+      "fdcId": 173613,
+      "per100": {
+        "kcal": 204,
+        "carbs": 0,
+        "protein": 25.32,
+        "fat": 10.64,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_dui_nuong",
+      "name": "Đùi gà nướng / quay (cả da)",
+      "fdcId": 173612,
+      "per100": {
+        "kcal": 191,
+        "carbs": 0,
+        "protein": 23.35,
+        "fat": 10.15,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_ma_dui_nuong_bo_da",
+      "name": "Má đùi gà nướng (bỏ da)",
+      "fdcId": 172388,
+      "per100": {
+        "kcal": 179,
+        "carbs": 0,
+        "protein": 24.76,
+        "fat": 8.15,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_luoc",
+      "name": "Thịt gà luộc cả da (nhiều phần)",
+      "fdcId": 171051,
+      "per100": {
+        "kcal": 219,
+        "carbs": 0,
+        "protein": 24.68,
+        "fat": 12.56,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_quay",
+      "name": "Thịt gà quay / nướng cả da (nhiều phần)",
+      "fdcId": 171450,
+      "per100": {
+        "kcal": 239,
+        "carbs": 0,
+        "protein": 27.3,
+        "fat": 13.6,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_ran",
+      "name": "Gà rán tẩm bột (cả da)",
+      "fdcId": 171448,
+      "per100": {
+        "kcal": 289,
+        "carbs": 9.42,
+        "protein": 22.54,
+        "fat": 17.35,
+        "fiber": 0.3
+      }
+    },
+    {
+      "id": "canh_ga_nuong",
+      "name": "Cánh gà nướng",
+      "fdcId": 173630,
+      "per100": {
+        "kcal": 254,
+        "carbs": 0,
+        "protein": 23.79,
+        "fat": 16.87,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "canh_ga_chien",
+      "name": "Cánh gà chiên",
+      "fdcId": 173629,
+      "per100": {
+        "kcal": 321,
+        "carbs": 2.39,
+        "protein": 26.11,
+        "fat": 22.16,
+        "fiber": 0.1
+      }
+    },
+    {
+      "id": "chan_ga",
+      "name": "Chân gà luộc",
+      "fdcId": 171119,
+      "per100": {
+        "kcal": 215,
+        "carbs": 0.2,
+        "protein": 19.4,
+        "fat": 14.6,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ga_xay",
+      "name": "Thịt gà xay nấu chín",
+      "fdcId": 171117,
+      "per100": {
+        "kcal": 189,
+        "carbs": 0,
+        "protein": 23.28,
+        "fat": 10.92,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "gan_ga",
+      "name": "Gan gà luộc",
+      "fdcId": 171061,
+      "per100": {
+        "kcal": 167,
+        "carbs": 0.87,
+        "protein": 24.46,
+        "fat": 6.51,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "vit_quay",
+      "name": "Vịt quay / nướng (cả da)",
+      "fdcId": 172409,
+      "per100": {
+        "kcal": 337,
+        "carbs": 0,
+        "protein": 18.99,
+        "fat": 28.35,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "bo_nac",
+      "name": "Thịt bò nạc nướng / áp chảo",
+      "fdcId": 168634,
+      "per100": {
+        "kcal": 183,
+        "carbs": 0,
+        "protein": 30.55,
+        "fat": 5.79,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "bo_xay",
+      "name": "Thịt bò xay nấu chín",
+      "fdcId": 174034,
+      "per100": {
+        "kcal": 256,
+        "carbs": 0,
+        "protein": 27.73,
+        "fat": 15.3,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "bo_gau_om",
+      "name": "Thịt bò gầu / ức bò om / hầm",
+      "fdcId": 168665,
+      "per100": {
+        "kcal": 331,
+        "carbs": 0,
+        "protein": 25.85,
+        "fat": 24.5,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "gan_bo",
+      "name": "Gan bò áp chảo",
+      "fdcId": 168627,
+      "per100": {
+        "kcal": 175,
+        "carbs": 5.16,
+        "protein": 26.52,
+        "fat": 4.68,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "trung_ga_luoc",
+      "name": "Trứng gà luộc",
+      "fdcId": 173424,
+      "per100": {
+        "kcal": 155,
+        "carbs": 1.12,
+        "protein": 12.58,
+        "fat": 10.61,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "trung_ga_chien",
+      "name": "Trứng gà chiên / ốp la",
+      "fdcId": 173423,
+      "per100": {
+        "kcal": 196,
+        "carbs": 0.83,
+        "protein": 13.61,
+        "fat": 14.84,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "trung_ga_bac",
+      "name": "Trứng gà bác",
+      "fdcId": 172187,
+      "per100": {
+        "kcal": 149,
+        "carbs": 1.61,
+        "protein": 9.99,
+        "fat": 10.98,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "trung_vit",
+      "name": "Trứng vịt (bỏ vỏ)",
+      "fdcId": 172189,
+      "per100": {
+        "kcal": 185,
+        "carbs": 1.45,
+        "protein": 12.81,
+        "fat": 13.77,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "trung_cut",
+      "name": "Trứng cút (bỏ vỏ)",
+      "fdcId": 172191,
+      "per100": {
+        "kcal": 158,
+        "carbs": 0.41,
+        "protein": 13.05,
+        "fat": 11.09,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ca_hoi",
+      "name": "Cá hồi nướng / áp chảo",
+      "fdcId": 175168,
+      "per100": {
+        "kcal": 206,
+        "carbs": 0,
+        "protein": 22.1,
+        "fat": 12.35,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ca_ngu_hop",
+      "name": "Cá ngừ hộp ngâm nước (đã chắt)",
+      "fdcId": 173709,
+      "per100": {
+        "kcal": 86,
+        "carbs": 0,
+        "protein": 19.44,
+        "fat": 0.96,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ca_ngu_song",
+      "name": "Cá ngừ tươi sống (sashimi)",
+      "fdcId": 175159,
+      "per100": {
+        "kcal": 109,
+        "carbs": 0,
+        "protein": 24.4,
+        "fat": 0.49,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ca_basa",
+      "name": "Cá basa / cá tra nấu chín",
+      "fdcId": 175166,
+      "per100": {
+        "kcal": 144,
+        "carbs": 0,
+        "protein": 18.44,
+        "fat": 7.19,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ca_ro_phi",
+      "name": "Cá rô phi nấu chín",
+      "fdcId": 175177,
+      "per100": {
+        "kcal": 128,
+        "carbs": 0,
+        "protein": 26.15,
+        "fat": 2.65,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ca_thu",
+      "name": "Cá thu nấu chín",
+      "fdcId": 174236,
+      "per100": {
+        "kcal": 134,
+        "carbs": 0,
+        "protein": 26,
+        "fat": 2.56,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ca_tuyet",
+      "name": "Cá tuyết nấu chín",
+      "fdcId": 171956,
+      "per100": {
+        "kcal": 105,
+        "carbs": 0,
+        "protein": 22.83,
+        "fat": 0.86,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "tom_luoc",
+      "name": "Tôm luộc / hấp",
+      "fdcId": 175180,
+      "per100": {
+        "kcal": 99,
+        "carbs": 0.2,
+        "protein": 23.98,
+        "fat": 0.28,
+        "fiber": 0
+      },
+      "fiberMissing": true
+    },
+    {
+      "id": "tom_chien_bot",
+      "name": "Tôm chiên bột",
+      "fdcId": 171970,
+      "per100": {
+        "kcal": 242,
+        "carbs": 11.47,
+        "protein": 21.39,
+        "fat": 12.28,
+        "fiber": 0.4
+      }
+    },
+    {
+      "id": "muc_chien_bot",
+      "name": "Mực chiên tẩm bột",
+      "fdcId": 171982,
+      "per100": {
+        "kcal": 175,
+        "carbs": 7.79,
+        "protein": 17.94,
+        "fat": 7.48,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "cua_luoc",
+      "name": "Thịt cua luộc / hấp",
+      "fdcId": 174205,
+      "per100": {
+        "kcal": 83,
+        "carbs": 0,
+        "protein": 17.88,
+        "fat": 0.74,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ngheu_luoc",
+      "name": "Nghêu / ngao luộc (phần thịt)",
+      "fdcId": 171975,
+      "per100": {
+        "kcal": 148,
+        "carbs": 5.13,
+        "protein": 25.55,
+        "fat": 1.95,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "hau_nau",
+      "name": "Hàu nấu chín",
+      "fdcId": 171980,
+      "per100": {
+        "kcal": 102,
+        "carbs": 5.45,
+        "protein": 11.42,
+        "fat": 3.42,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "vem_luoc",
+      "name": "Vẹm / trai luộc (phần thịt)",
+      "fdcId": 174217,
+      "per100": {
+        "kcal": 172,
+        "carbs": 7.39,
+        "protein": 23.8,
+        "fat": 4.48,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "dau_phu",
+      "name": "Đậu phụ (non / chưa chiên)",
+      "fdcId": 172475,
+      "per100": {
+        "kcal": 144,
+        "carbs": 2.78,
+        "protein": 17.27,
+        "fat": 8.72,
+        "fiber": 2.3
+      }
+    },
+    {
+      "id": "dau_phu_chien",
+      "name": "Đậu phụ chiên",
+      "fdcId": 172451,
+      "per100": {
+        "kcal": 270,
+        "carbs": 8.86,
+        "protein": 18.82,
+        "fat": 20.18,
+        "fiber": 3.9
+      }
+    },
+    {
+      "id": "xuc_xich",
+      "name": "Xúc xích (hotdog đã làm nóng)",
+      "fdcId": 174615,
+      "per100": {
+        "kcal": 278,
+        "carbs": 4.9,
+        "protein": 9.77,
+        "fat": 24.31,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "giam_bong",
+      "name": "Giăm bông thái lát",
+      "fdcId": 173864,
+      "per100": {
+        "kcal": 164,
+        "carbs": 3.63,
+        "protein": 16.6,
+        "fat": 8.8,
+        "fiber": 1.3
+      }
+    },
+    {
+      "id": "thit_xong_khoi",
+      "name": "Thịt xông khói (bacon) chín giòn",
+      "fdcId": 167914,
+      "per100": {
+        "kcal": 548,
+        "carbs": 1.35,
+        "protein": 35.73,
+        "fat": 43.27,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "dau_nanh_luoc",
+      "name": "Đậu nành xanh (edamame) luộc",
+      "fdcId": 169283,
+      "per100": {
+        "kcal": 141,
+        "carbs": 11.05,
+        "protein": 12.35,
+        "fat": 6.4,
+        "fiber": 4.2
+      }
+    },
+    {
+      "id": "dau_den_nau",
+      "name": "Đậu đen nấu chín",
+      "fdcId": 173735,
+      "per100": {
+        "kcal": 132,
+        "carbs": 23.71,
+        "protein": 8.86,
+        "fat": 0.54,
+        "fiber": 8.7
+      }
+    },
+    {
+      "id": "dau_xanh_nau",
+      "name": "Đậu xanh nấu chín",
+      "fdcId": 174257,
+      "per100": {
+        "kcal": 105,
+        "carbs": 19.15,
+        "protein": 7.02,
+        "fat": 0.38,
+        "fiber": 7.6
+      }
+    },
+    {
+      "id": "lac_rang",
+      "name": "Lạc / đậu phộng rang",
+      "fdcId": 173806,
+      "per100": {
+        "kcal": 587,
+        "carbs": 21.26,
+        "protein": 24.35,
+        "fat": 49.66,
+        "fiber": 8.4
+      }
+    },
+    {
+      "id": "lac_song",
+      "name": "Lạc / đậu phộng sống",
+      "fdcId": 172430,
+      "per100": {
+        "kcal": 567,
+        "carbs": 16.13,
+        "protein": 25.8,
+        "fat": 49.24,
+        "fiber": 8.5
+      }
+    },
+    {
+      "id": "hat_dieu",
+      "name": "Hạt điều rang",
+      "fdcId": 170571,
+      "per100": {
+        "kcal": 574,
+        "carbs": 32.69,
+        "protein": 15.31,
+        "fat": 46.35,
+        "fiber": 3
+      }
+    },
+    {
+      "id": "vung",
+      "name": "Vừng / mè",
+      "fdcId": 170150,
+      "per100": {
+        "kcal": 573,
+        "carbs": 23.45,
+        "protein": 17.73,
+        "fat": 49.67,
+        "fiber": 11.8
+      }
+    },
+    {
+      "id": "bo_dau_phong",
+      "name": "Bơ đậu phộng",
+      "fdcId": 172470,
+      "per100": {
+        "kcal": 598,
+        "carbs": 22.31,
+        "protein": 22.21,
+        "fat": 51.36,
+        "fiber": 5
+      }
+    },
+    {
+      "id": "rau_muong_song",
+      "name": "Rau muống sống",
+      "fdcId": 169301,
+      "per100": {
+        "kcal": 19,
+        "carbs": 3.13,
+        "protein": 2.6,
+        "fat": 0.2,
+        "fiber": 2.1
+      }
+    },
+    {
+      "id": "rau_muong_luoc",
+      "name": "Rau muống luộc",
+      "fdcId": 169302,
+      "per100": {
+        "kcal": 20,
+        "carbs": 3.7,
+        "protein": 2.08,
+        "fat": 0.24,
+        "fiber": 1.9
+      }
+    },
+    {
+      "id": "cai_xanh_song",
+      "name": "Cải xanh / cải bẹ xanh sống",
+      "fdcId": 169256,
+      "per100": {
+        "kcal": 27,
+        "carbs": 4.67,
+        "protein": 2.86,
+        "fat": 0.42,
+        "fiber": 3.2
+      }
+    },
+    {
+      "id": "cai_xanh_luoc",
+      "name": "Cải xanh / cải bẹ xanh luộc",
+      "fdcId": 169257,
+      "per100": {
+        "kcal": 26,
+        "carbs": 4.51,
+        "protein": 2.56,
+        "fat": 0.47,
+        "fiber": 2
+      }
+    },
+    {
+      "id": "bap_cai_song",
+      "name": "Bắp cải sống",
+      "fdcId": 169975,
+      "per100": {
+        "kcal": 25,
+        "carbs": 5.8,
+        "protein": 1.28,
+        "fat": 0.1,
+        "fiber": 2.5
+      }
+    },
+    {
+      "id": "cai_thia_song",
+      "name": "Cải thìa / cải chíp sống",
+      "fdcId": 170390,
+      "per100": {
+        "kcal": 13,
+        "carbs": 2.18,
+        "protein": 1.5,
+        "fat": 0.2,
+        "fiber": 1
+      }
+    },
+    {
+      "id": "cai_thia_luoc",
+      "name": "Cải thìa / cải chíp luộc",
+      "fdcId": 170391,
+      "per100": {
+        "kcal": 12,
+        "carbs": 1.78,
+        "protein": 1.56,
+        "fat": 0.16,
+        "fiber": 1
+      }
+    },
+    {
+      "id": "sup_lo_xanh_song",
+      "name": "Súp lơ xanh / bông cải xanh sống",
+      "fdcId": 170379,
+      "per100": {
+        "kcal": 34,
+        "carbs": 6.64,
+        "protein": 2.82,
+        "fat": 0.37,
+        "fiber": 2.6
+      }
+    },
+    {
+      "id": "sup_lo_xanh_luoc",
+      "name": "Súp lơ xanh / bông cải xanh luộc",
+      "fdcId": 169967,
+      "per100": {
+        "kcal": 35,
+        "carbs": 7.18,
+        "protein": 2.38,
+        "fat": 0.41,
+        "fiber": 3.3
+      }
+    },
+    {
+      "id": "sup_lo_trang_song",
+      "name": "Súp lơ trắng sống",
+      "fdcId": 169986,
+      "per100": {
+        "kcal": 25,
+        "carbs": 4.97,
+        "protein": 1.92,
+        "fat": 0.28,
+        "fiber": 2
+      }
+    },
+    {
+      "id": "sup_lo_trang_luoc",
+      "name": "Súp lơ trắng luộc",
+      "fdcId": 170397,
+      "per100": {
+        "kcal": 23,
+        "carbs": 4.11,
+        "protein": 1.84,
+        "fat": 0.45,
+        "fiber": 2.3
+      }
+    },
+    {
+      "id": "ca_rot_song",
+      "name": "Cà rốt sống",
+      "fdcId": 170393,
+      "per100": {
+        "kcal": 41,
+        "carbs": 9.58,
+        "protein": 0.93,
+        "fat": 0.24,
+        "fiber": 2.8
+      }
+    },
+    {
+      "id": "ca_rot_luoc",
+      "name": "Cà rốt luộc",
+      "fdcId": 170394,
+      "per100": {
+        "kcal": 35,
+        "carbs": 8.22,
+        "protein": 0.76,
+        "fat": 0.18,
+        "fiber": 3
+      }
+    },
+    {
+      "id": "ca_chua",
+      "name": "Cà chua sống",
+      "fdcId": 170457,
+      "per100": {
+        "kcal": 18,
+        "carbs": 3.89,
+        "protein": 0.88,
+        "fat": 0.2,
+        "fiber": 1.2
+      }
+    },
+    {
+      "id": "dua_chuot",
+      "name": "Dưa chuột / dưa leo",
+      "fdcId": 168409,
+      "per100": {
+        "kcal": 15,
+        "carbs": 3.63,
+        "protein": 0.65,
+        "fat": 0.11,
+        "fiber": 0.5
+      }
+    },
+    {
+      "id": "gia_do_song",
+      "name": "Giá đỗ sống",
+      "fdcId": 169957,
+      "per100": {
+        "kcal": 30,
+        "carbs": 5.94,
+        "protein": 3.04,
+        "fat": 0.18,
+        "fiber": 1.8
+      }
+    },
+    {
+      "id": "gia_do_luoc",
+      "name": "Giá đỗ chần / luộc",
+      "fdcId": 169137,
+      "per100": {
+        "kcal": 21,
+        "carbs": 4.19,
+        "protein": 2.03,
+        "fat": 0.09,
+        "fiber": 0.8
+      }
+    },
+    {
+      "id": "xa_lach",
+      "name": "Xà lách",
+      "fdcId": 169249,
+      "per100": {
+        "kcal": 15,
+        "carbs": 2.87,
+        "protein": 1.36,
+        "fat": 0.15,
+        "fiber": 1.3
+      }
+    },
+    {
+      "id": "dau_que_song",
+      "name": "Đậu que sống",
+      "fdcId": 169961,
+      "per100": {
+        "kcal": 31,
+        "carbs": 6.97,
+        "protein": 1.83,
+        "fat": 0.22,
+        "fiber": 2.7
+      }
+    },
+    {
+      "id": "dau_que_luoc",
+      "name": "Đậu que luộc",
+      "fdcId": 169141,
+      "per100": {
+        "kcal": 35,
+        "carbs": 7.88,
+        "protein": 1.89,
+        "fat": 0.28,
+        "fiber": 3.2
+      }
+    },
+    {
+      "id": "dau_dua_luoc",
+      "name": "Đậu đũa luộc",
+      "fdcId": 169223,
+      "per100": {
+        "kcal": 47,
+        "carbs": 9.18,
+        "protein": 2.53,
+        "fat": 0.1,
+        "fiber": 0
+      },
+      "fiberMissing": true
+    },
+    {
+      "id": "bi_do_luoc",
+      "name": "Bí đỏ luộc",
+      "fdcId": 168449,
+      "per100": {
+        "kcal": 20,
+        "carbs": 4.9,
+        "protein": 0.72,
+        "fat": 0.07,
+        "fiber": 1.1
+      }
+    },
+    {
+      "id": "muop_luoc",
+      "name": "Mướp luộc",
+      "fdcId": 168415,
+      "per100": {
+        "kcal": 56,
+        "carbs": 14.34,
+        "protein": 0.66,
+        "fat": 0.34,
+        "fiber": 2.9
+      }
+    },
+    {
+      "id": "bi_ngoi_luoc",
+      "name": "Bí ngòi luộc",
+      "fdcId": 170488,
+      "per100": {
+        "kcal": 20,
+        "carbs": 4.31,
+        "protein": 0.91,
+        "fat": 0.31,
+        "fiber": 1.4
+      }
+    },
+    {
+      "id": "rau_bina_luoc",
+      "name": "Rau bina / cải bó xôi luộc",
+      "fdcId": 168463,
+      "per100": {
+        "kcal": 23,
+        "carbs": 3.75,
+        "protein": 2.97,
+        "fat": 0.26,
+        "fiber": 2.4
+      }
+    },
+    {
+      "id": "cai_cuc_luoc",
+      "name": "Cải cúc / tần ô luộc",
+      "fdcId": 168522,
+      "per100": {
+        "kcal": 20,
+        "carbs": 4.31,
+        "protein": 1.64,
+        "fat": 0.09,
+        "fiber": 2.3
+      }
+    },
+    {
+      "id": "hanh_tay",
+      "name": "Hành tây sống",
+      "fdcId": 170000,
+      "per100": {
+        "kcal": 40,
+        "carbs": 9.34,
+        "protein": 1.1,
+        "fat": 0.1,
+        "fiber": 1.7
+      }
+    },
+    {
+      "id": "hanh_la",
+      "name": "Hành lá",
+      "fdcId": 170005,
+      "per100": {
+        "kcal": 32,
+        "carbs": 7.34,
+        "protein": 1.83,
+        "fat": 0.19,
+        "fiber": 2.6
+      }
+    },
+    {
+      "id": "toi",
+      "name": "Tỏi",
+      "fdcId": 169230,
+      "per100": {
+        "kcal": 149,
+        "carbs": 33.06,
+        "protein": 6.36,
+        "fat": 0.5,
+        "fiber": 2.1
+      }
+    },
+    {
+      "id": "rau_mui",
+      "name": "Rau mùi / ngò",
+      "fdcId": 169997,
+      "per100": {
+        "kcal": 23,
+        "carbs": 3.67,
+        "protein": 2.13,
+        "fat": 0.52,
+        "fiber": 2.8
+      }
+    },
+    {
+      "id": "nam_huong",
+      "name": "Nấm hương nấu chín",
+      "fdcId": 168437,
+      "per100": {
+        "kcal": 56,
+        "carbs": 14.39,
+        "protein": 1.56,
+        "fat": 0.22,
+        "fiber": 2.1
+      }
+    },
+    {
+      "id": "nam_so",
+      "name": "Nấm sò sống",
+      "fdcId": 168580,
+      "per100": {
+        "kcal": 33,
+        "carbs": 6.09,
+        "protein": 3.31,
+        "fat": 0.41,
+        "fiber": 2.3
+      }
+    },
+    {
+      "id": "nam_kim_cham",
+      "name": "Nấm kim châm sống",
+      "fdcId": 169382,
+      "per100": {
+        "kcal": 37,
+        "carbs": 7.81,
+        "protein": 2.66,
+        "fat": 0.29,
+        "fiber": 2.7
+      }
+    },
+    {
+      "id": "nam_mo",
+      "name": "Nấm mỡ sống",
+      "fdcId": 169251,
+      "per100": {
+        "kcal": 22,
+        "carbs": 3.26,
+        "protein": 3.09,
+        "fat": 0.34,
+        "fiber": 1
+      }
+    },
+    {
+      "id": "ca_tim_luoc",
+      "name": "Cà tím luộc / hấp",
+      "fdcId": 169229,
+      "per100": {
+        "kcal": 35,
+        "carbs": 8.73,
+        "protein": 0.83,
+        "fat": 0.23,
+        "fiber": 2.5
+      }
+    },
+    {
+      "id": "mang_luoc",
+      "name": "Măng luộc",
+      "fdcId": 169211,
+      "per100": {
+        "kcal": 12,
+        "carbs": 1.92,
+        "protein": 1.53,
+        "fat": 0.22,
+        "fiber": 1
+      }
+    },
+    {
+      "id": "dau_bap_luoc",
+      "name": "Đậu bắp luộc",
+      "fdcId": 169261,
+      "per100": {
+        "kcal": 22,
+        "carbs": 4.51,
+        "protein": 1.87,
+        "fat": 0.21,
+        "fiber": 2.5
+      }
+    },
+    {
+      "id": "kho_qua_luoc",
+      "name": "Khổ qua / mướp đắng luộc",
+      "fdcId": 168394,
+      "per100": {
+        "kcal": 19,
+        "carbs": 4.32,
+        "protein": 0.84,
+        "fat": 0.18,
+        "fiber": 2
+      }
+    },
+    {
+      "id": "cu_sen_luoc",
+      "name": "Củ sen luộc",
+      "fdcId": 168430,
+      "per100": {
+        "kcal": 66,
+        "carbs": 16.02,
+        "protein": 1.58,
+        "fat": 0.07,
+        "fiber": 3.1
+      }
+    },
+    {
+      "id": "cu_cai_trang_luoc",
+      "name": "Củ cải trắng luộc",
+      "fdcId": 168452,
+      "per100": {
+        "kcal": 17,
+        "carbs": 3.43,
+        "protein": 0.67,
+        "fat": 0.24,
+        "fiber": 1.6
+      }
+    },
+    {
+      "id": "rong_bien",
+      "name": "Rong biển tươi (laver)",
+      "fdcId": 168458,
+      "per100": {
+        "kcal": 35,
+        "carbs": 5.11,
+        "protein": 5.81,
+        "fat": 0.28,
+        "fiber": 0.3
+      }
+    },
+    {
+      "id": "chuoi",
+      "name": "Chuối",
+      "fdcId": 173944,
+      "per100": {
+        "kcal": 89,
+        "carbs": 22.84,
+        "protein": 1.09,
+        "fat": 0.33,
+        "fiber": 2.6
+      }
+    },
+    {
+      "id": "xoai",
+      "name": "Xoài chín",
+      "fdcId": 169910,
+      "per100": {
+        "kcal": 60,
+        "carbs": 14.98,
+        "protein": 0.82,
+        "fat": 0.38,
+        "fiber": 1.6
+      }
+    },
+    {
+      "id": "dua_hau",
+      "name": "Dưa hấu",
+      "fdcId": 167765,
+      "per100": {
+        "kcal": 30,
+        "carbs": 7.55,
+        "protein": 0.61,
+        "fat": 0.15,
+        "fiber": 0.4
+      }
+    },
+    {
+      "id": "cam",
+      "name": "Cam",
+      "fdcId": 169097,
+      "per100": {
+        "kcal": 47,
+        "carbs": 11.75,
+        "protein": 0.94,
+        "fat": 0.12,
+        "fiber": 2.4
+      }
+    },
+    {
+      "id": "quyt",
+      "name": "Quýt",
+      "fdcId": 169105,
+      "per100": {
+        "kcal": 53,
+        "carbs": 13.34,
+        "protein": 0.81,
+        "fat": 0.31,
+        "fiber": 1.8
+      }
+    },
+    {
+      "id": "tao",
+      "name": "Táo (cả vỏ)",
+      "fdcId": 171688,
+      "per100": {
+        "kcal": 52,
+        "carbs": 13.81,
+        "protein": 0.26,
+        "fat": 0.17,
+        "fiber": 2.4
+      }
+    },
+    {
+      "id": "du_du",
+      "name": "Đu đủ chín",
+      "fdcId": 169926,
+      "per100": {
+        "kcal": 43,
+        "carbs": 10.82,
+        "protein": 0.47,
+        "fat": 0.26,
+        "fiber": 1.7
+      }
+    },
+    {
+      "id": "dua",
+      "name": "Dứa / thơm",
+      "fdcId": 169124,
+      "per100": {
+        "kcal": 50,
+        "carbs": 13.12,
+        "protein": 0.54,
+        "fat": 0.12,
+        "fiber": 1.4
+      }
+    },
+    {
+      "id": "oi",
+      "name": "Ổi",
+      "fdcId": 173044,
+      "per100": {
+        "kcal": 68,
+        "carbs": 14.32,
+        "protein": 2.55,
+        "fat": 0.95,
+        "fiber": 5.4
+      }
+    },
+    {
+      "id": "nho",
+      "name": "Nho",
+      "fdcId": 174683,
+      "per100": {
+        "kcal": 69,
+        "carbs": 18.1,
+        "protein": 0.72,
+        "fat": 0.16,
+        "fiber": 0.9
+      }
+    },
+    {
+      "id": "qua_bo",
+      "name": "Quả bơ",
+      "fdcId": 171705,
+      "per100": {
+        "kcal": 160,
+        "carbs": 8.53,
+        "protein": 2,
+        "fat": 14.66,
+        "fiber": 6.7
+      }
+    },
+    {
+      "id": "vai",
+      "name": "Vải",
+      "fdcId": 169086,
+      "per100": {
+        "kcal": 66,
+        "carbs": 16.53,
+        "protein": 0.83,
+        "fat": 0.44,
+        "fiber": 1.3
+      }
+    },
+    {
+      "id": "nhan",
+      "name": "Nhãn",
+      "fdcId": 169089,
+      "per100": {
+        "kcal": 60,
+        "carbs": 15.14,
+        "protein": 1.31,
+        "fat": 0.1,
+        "fiber": 1.1
+      }
+    },
+    {
+      "id": "mit",
+      "name": "Mít",
+      "fdcId": 174687,
+      "per100": {
+        "kcal": 95,
+        "carbs": 23.25,
+        "protein": 1.72,
+        "fat": 0.64,
+        "fiber": 1.5
+      }
+    },
+    {
+      "id": "sau_rieng",
+      "name": "Sầu riêng",
+      "fdcId": 168192,
+      "per100": {
+        "kcal": 147,
+        "carbs": 27.09,
+        "protein": 1.47,
+        "fat": 5.33,
+        "fiber": 3.8
+      }
+    },
+    {
+      "id": "buoi",
+      "name": "Bưởi",
+      "fdcId": 167754,
+      "per100": {
+        "kcal": 38,
+        "carbs": 9.62,
+        "protein": 0.76,
+        "fat": 0.04,
+        "fiber": 1
+      }
+    },
+    {
+      "id": "dau_tay",
+      "name": "Dâu tây",
+      "fdcId": 167762,
+      "per100": {
+        "kcal": 32,
+        "carbs": 7.68,
+        "protein": 0.67,
+        "fat": 0.3,
+        "fiber": 2
+      }
+    },
+    {
+      "id": "kiwi",
+      "name": "Kiwi",
+      "fdcId": 168153,
+      "per100": {
+        "kcal": 61,
+        "carbs": 14.66,
+        "protein": 1.14,
+        "fat": 0.52,
+        "fiber": 3
+      }
+    },
+    {
+      "id": "le",
+      "name": "Lê",
+      "fdcId": 169118,
+      "per100": {
+        "kcal": 57,
+        "carbs": 15.23,
+        "protein": 0.36,
+        "fat": 0.14,
+        "fiber": 3.1
+      }
+    },
+    {
+      "id": "man",
+      "name": "Mận",
+      "fdcId": 169949,
+      "per100": {
+        "kcal": 46,
+        "carbs": 11.42,
+        "protein": 0.7,
+        "fat": 0.28,
+        "fiber": 1.4
+      }
+    },
+    {
+      "id": "hong",
+      "name": "Hồng giòn / hồng chín",
+      "fdcId": 169941,
+      "per100": {
+        "kcal": 70,
+        "carbs": 18.59,
+        "protein": 0.58,
+        "fat": 0.19,
+        "fiber": 3.6
+      }
+    },
+    {
+      "id": "cui_dua",
+      "name": "Cùi dừa",
+      "fdcId": 170169,
+      "per100": {
+        "kcal": 354,
+        "carbs": 15.23,
+        "protein": 3.33,
+        "fat": 33.49,
+        "fiber": 9
+      }
+    },
+    {
+      "id": "nuoc_dua",
+      "name": "Nước dừa",
+      "fdcId": 170174,
+      "per100": {
+        "kcal": 19,
+        "carbs": 3.71,
+        "protein": 0.72,
+        "fat": 0.2,
+        "fiber": 1.1
+      }
+    },
+    {
+      "id": "dau_an",
+      "name": "Dầu ăn (dầu thực vật)",
+      "fdcId": 172370,
+      "per100": {
+        "kcal": 884,
+        "carbs": 0,
+        "protein": 0,
+        "fat": 100,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "dau_me",
+      "name": "Dầu mè",
+      "fdcId": 171016,
+      "per100": {
+        "kcal": 884,
+        "carbs": 0,
+        "protein": 0,
+        "fat": 100,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "dau_o_liu",
+      "name": "Dầu ô liu",
+      "fdcId": 171413,
+      "per100": {
+        "kcal": 884,
+        "carbs": 0,
+        "protein": 0,
+        "fat": 100,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "mo_heo",
+      "name": "Mỡ heo / mỡ lợn",
+      "fdcId": 171401,
+      "per100": {
+        "kcal": 902,
+        "carbs": 0,
+        "protein": 0,
+        "fat": 100,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "bo_lat",
+      "name": "Bơ lạt / bơ động vật (butter)",
+      "fdcId": 173410,
+      "per100": {
+        "kcal": 717,
+        "carbs": 0.06,
+        "protein": 0.85,
+        "fat": 81.11,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "nuoc_mam",
+      "name": "Nước mắm nguyên chất",
+      "fdcId": 174531,
+      "per100": {
+        "kcal": 35,
+        "carbs": 3.64,
+        "protein": 5.06,
+        "fat": 0.01,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "nuoc_tuong",
+      "name": "Nước tương / xì dầu",
+      "fdcId": 174277,
+      "per100": {
+        "kcal": 53,
+        "carbs": 4.93,
+        "protein": 8.14,
+        "fat": 0.57,
+        "fiber": 0.8
+      }
+    },
+    {
+      "id": "tuong_ot",
+      "name": "Tương ớt",
+      "fdcId": 171188,
+      "per100": {
+        "kcal": 79,
+        "carbs": 15.87,
+        "protein": 1.86,
+        "fat": 0.9,
+        "fiber": 2.2
+      }
+    },
+    {
+      "id": "tuong_ca",
+      "name": "Tương cà",
+      "fdcId": 168556,
+      "per100": {
+        "kcal": 101,
+        "carbs": 27.4,
+        "protein": 1.04,
+        "fat": 0.1,
+        "fiber": 0.3
+      }
+    },
+    {
+      "id": "mayonnaise",
+      "name": "Sốt mayonnaise",
+      "fdcId": 171009,
+      "per100": {
+        "kcal": 680,
+        "carbs": 0.57,
+        "protein": 0.96,
+        "fat": 74.85,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "dau_hao",
+      "name": "Dầu hào",
+      "fdcId": 174529,
+      "per100": {
+        "kcal": 51,
+        "carbs": 10.92,
+        "protein": 1.35,
+        "fat": 0.25,
+        "fiber": 0.3
+      }
+    },
+    {
+      "id": "tuong_den",
+      "name": "Tương đen (hoisin)",
+      "fdcId": 172886,
+      "per100": {
+        "kcal": 220,
+        "carbs": 44.08,
+        "protein": 3.31,
+        "fat": 3.39,
+        "fiber": 2.8
+      }
+    },
+    {
+      "id": "duong",
+      "name": "Đường trắng",
+      "fdcId": 169655,
+      "per100": {
+        "kcal": 387,
+        "carbs": 99.98,
+        "protein": 0,
+        "fat": 0,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "duong_nau",
+      "name": "Đường nâu",
+      "fdcId": 168833,
+      "per100": {
+        "kcal": 380,
+        "carbs": 98.09,
+        "protein": 0.12,
+        "fat": 0,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "mat_ong",
+      "name": "Mật ong",
+      "fdcId": 169640,
+      "per100": {
+        "kcal": 304,
+        "carbs": 82.4,
+        "protein": 0.3,
+        "fat": 0,
+        "fiber": 0.2
+      }
+    },
+    {
+      "id": "sua_dac",
+      "name": "Sữa đặc có đường",
+      "fdcId": 171275,
+      "per100": {
+        "kcal": 321,
+        "carbs": 54.4,
+        "protein": 7.91,
+        "fat": 8.7,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "giam",
+      "name": "Giấm",
+      "fdcId": 172237,
+      "per100": {
+        "kcal": 18,
+        "carbs": 0.04,
+        "protein": 0,
+        "fat": 0,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "sua_tuoi",
+      "name": "Sữa tươi nguyên kem không đường",
+      "fdcId": 171265,
+      "per100": {
+        "kcal": 61,
+        "carbs": 4.8,
+        "protein": 3.15,
+        "fat": 3.25,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "sua_it_beo",
+      "name": "Sữa tươi ít béo không đường",
+      "fdcId": 170872,
+      "per100": {
+        "kcal": 42,
+        "carbs": 4.99,
+        "protein": 3.37,
+        "fat": 0.97,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "sua_chua",
+      "name": "Sữa chua không đường",
+      "fdcId": 171284,
+      "per100": {
+        "kcal": 61,
+        "carbs": 4.66,
+        "protein": 3.47,
+        "fat": 3.25,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "sua_chua_hy_lap",
+      "name": "Sữa chua Hy Lạp không béo",
+      "fdcId": 170894,
+      "per100": {
+        "kcal": 59,
+        "carbs": 3.6,
+        "protein": 10.19,
+        "fat": 0.39,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "pho_mai_cheddar",
+      "name": "Phô mai cheddar",
+      "fdcId": 173414,
+      "per100": {
+        "kcal": 403,
+        "carbs": 3.37,
+        "protein": 22.87,
+        "fat": 33.31,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "pho_mai_mozzarella",
+      "name": "Phô mai mozzarella",
+      "fdcId": 170845,
+      "per100": {
+        "kcal": 299,
+        "carbs": 2.4,
+        "protein": 22.17,
+        "fat": 22.14,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "pho_mai_lat",
+      "name": "Phô mai lát (processed)",
+      "fdcId": 170853,
+      "per100": {
+        "kcal": 366,
+        "carbs": 4.78,
+        "protein": 18.13,
+        "fat": 30.71,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "kem_tuoi",
+      "name": "Kem tươi / whipping cream",
+      "fdcId": 170859,
+      "per100": {
+        "kcal": 340,
+        "carbs": 2.84,
+        "protein": 2.84,
+        "fat": 36.08,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "kem_vani",
+      "name": "Kem que / kem vani",
+      "fdcId": 167575,
+      "per100": {
+        "kcal": 207,
+        "carbs": 23.6,
+        "protein": 3.5,
+        "fat": 11,
+        "fiber": 0.7
+      }
+    },
+    {
+      "id": "sua_dau_nanh",
+      "name": "Sữa đậu nành",
+      "fdcId": 172446,
+      "per100": {
+        "kcal": 54,
+        "carbs": 6.28,
+        "protein": 3.27,
+        "fat": 1.75,
+        "fiber": 0.6
+      }
+    },
+    {
+      "id": "ca_phe_den",
+      "name": "Cà phê đen không đường",
+      "fdcId": 171890,
+      "per100": {
+        "kcal": 1,
+        "carbs": 0,
+        "protein": 0.12,
+        "fat": 0.02,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "tra",
+      "name": "Trà / chè pha không đường",
+      "fdcId": 173227,
+      "per100": {
+        "kcal": 1,
+        "carbs": 0.3,
+        "protein": 0,
+        "fat": 0,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "nuoc_ngot_cola",
+      "name": "Nước ngọt cola",
+      "fdcId": 174852,
+      "per100": {
+        "kcal": 42,
+        "carbs": 10.36,
+        "protein": 0,
+        "fat": 0.25,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "nuoc_ngot_chanh",
+      "name": "Nước ngọt vị chanh (7Up / Sprite)",
+      "fdcId": 173205,
+      "per100": {
+        "kcal": 41,
+        "carbs": 10.42,
+        "protein": 0.09,
+        "fat": 0,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "bia",
+      "name": "Bia",
+      "fdcId": 168746,
+      "per100": {
+        "kcal": 43,
+        "carbs": 3.55,
+        "protein": 0.46,
+        "fat": 0,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ruou_vang",
+      "name": "Rượu vang",
+      "fdcId": 173185,
+      "per100": {
+        "kcal": 83,
+        "carbs": 2.72,
+        "protein": 0.07,
+        "fat": 0,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "ruou_manh",
+      "name": "Rượu mạnh (40 độ)",
+      "fdcId": 174815,
+      "per100": {
+        "kcal": 231,
+        "carbs": 0,
+        "protein": 0,
+        "fat": 0,
+        "fiber": 0
+      }
+    },
+    {
+      "id": "nuoc_cam",
+      "name": "Nước cam vắt",
+      "fdcId": 169098,
+      "per100": {
+        "kcal": 45,
+        "carbs": 10.4,
+        "protein": 0.7,
+        "fat": 0.2,
+        "fiber": 0.2
+      }
+    },
+    {
+      "id": "banh_quy_bo",
+      "name": "Bánh quy bơ",
+      "fdcId": 172819,
+      "per100": {
+        "kcal": 467,
+        "carbs": 68.9,
+        "protein": 6.1,
+        "fat": 18.8,
+        "fiber": 0.8
+      }
+    },
+    {
+      "id": "snack_khoai_tay",
+      "name": "Snack khoai tây chiên lát",
+      "fdcId": 169677,
+      "per100": {
+        "kcal": 532,
+        "carbs": 53.83,
+        "protein": 6.39,
+        "fat": 33.98,
+        "fiber": 3.1
+      }
+    },
+    {
+      "id": "banh_donut",
+      "name": "Bánh donut phủ đường",
+      "fdcId": 172758,
+      "per100": {
+        "kcal": 421,
+        "carbs": 47.93,
+        "protein": 6.14,
+        "fat": 22.7,
+        "fiber": 2.1
+      }
+    },
+    {
+      "id": "socola_sua",
+      "name": "Sô-cô-la sữa",
+      "fdcId": 167587,
+      "per100": {
+        "kcal": 535,
+        "carbs": 59.4,
+        "protein": 7.65,
+        "fat": 29.66,
+        "fiber": 3.4
+      }
+    }
+  ]
+}

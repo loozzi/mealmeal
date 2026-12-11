@@ -11,7 +11,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "test:rules": "firebase emulators:exec --only firestore --project demo-mealmeal \"vitest run --config vitest.rules.config.ts\"",
-    "emulators": "firebase emulators:start --only auth,firestore --project demo-mealmeal"
+    "emulators": "firebase emulators:start --only auth,firestore --project demo-mealmeal",
+    "foods:build": "node scripts/foods/build.mjs"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.2.1",
