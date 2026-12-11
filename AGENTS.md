@@ -9,6 +9,7 @@ Web app chụp ảnh hoặc mô tả bữa ăn để AI ước tính dinh dưỡ
 - Spec bạn bè: `docs/superpowers/specs/2026-12-09-mealmeal-friends-design.md`; plan: `docs/superpowers/plans/2026-12-09-mealmeal-friends.md`
 - Spec chia sẻ món ăn với bạn bè: `docs/superpowers/specs/2026-12-10-mealmeal-friend-meals-design.md`; plan: `docs/superpowers/plans/2026-12-10-mealmeal-friend-meals.md`
 - Spec admin xem món ăn: `docs/superpowers/specs/2026-12-10-mealmeal-admin-meals-design.md`; plan: `docs/superpowers/plans/2026-12-10-mealmeal-admin-meals.md`
+- Spec tra bảng dinh dưỡng: `docs/superpowers/specs/2026-12-11-mealmeal-nutrition-db-design.md`; plan: `docs/superpowers/plans/2026-12-11-mealmeal-nutrition-db.md`
 
 ## Lệnh
 
@@ -34,6 +35,7 @@ Web app chụp ảnh hoặc mô tả bữa ăn để AI ước tính dinh dưỡ
 - Thiết kế cho chiều rộng 360–430px; trên desktop nội dung nằm trong cột giữa `max-w-[480px]`. Vùng bấm tối thiểu 44×44px. Tôn trọng `env(safe-area-inset-bottom)`.
 - Số hiển thị kiểu Việt Nam (`1.450`, `0,5`), dùng `tabular-nums`.
 - Tuần bắt đầu từ thứ Hai.
+- Không sửa tay `src/data/foods.json`; sửa `scripts/foods/catalog.csv` rồi chạy `npm run foods:build`.
 - Database Dexie tên `mealmeal`, version 2, schema đúng như sync spec §5.3 (bảng v1 chỉ còn để chuyển dữ liệu, cộng bảng `photos`). Dữ liệu đồng bộ nằm ở Firestore `users/{uid}`; không đổi cấu trúc ngoài những gì plan mô tả.
 - Trước khi dùng API của Next.js, Dexie, OpenAI SDK, Upstash, html-to-image: kiểm tra tài liệu bản hiện hành. Nếu API thực tế khác với plan, làm theo tài liệu và giữ nguyên hành vi.
 - Mỗi task kết thúc bằng: `npm run typecheck && npm run lint && npm test` đều qua, rồi commit.

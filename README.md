@@ -121,6 +121,19 @@ Cài đặt (chủ dự án tự làm), dùng chung service account của trang 
 1. **Trước khi deploy Vercel**, publish `firestore.rules` mới (chặn `social`, `friendCodes`, `friendAttempts` từ app): `firebase deploy --only firestore:rules`, hoặc dán vào tab **Rules** rồi **Publish**.
 2. Deploy lại Vercel.
 
+## Số liệu dinh dưỡng
+
+Model vẫn nhận diện món và ước lượng gram. Với món có trong bảng `src/data/foods.json` (khoảng 180 món cơ bản: cơm, thịt, cá, trứng, rau, trái cây, dầu ăn…), model trả thêm `food_id` và server tính lại kcal, carbs, protein, fat, chất xơ bằng số trong bảng × gram / 100. Món không có trong bảng (phở, bún bò, bánh mì…) vẫn dùng số model ước tính. Server bỏ qua `food_id` nếu mật độ calo model đưa ra lệch quá xa bảng (chọn nhầm dòng). Trang quản trị hiện tỉ lệ "Món khớp bảng dinh dưỡng".
+
+Cập nhật bảng:
+
+1. Tìm mã USDA: `node scripts/foods/search.mjs "rice white cooked"` (chỉ lấy dòng SR Legacy).
+2. Thêm hoặc sửa dòng trong `scripts/foods/catalog.csv` (`id,name,fdc_id,usda_description`).
+3. `npm run foods:build`. Mặc định dùng `DEMO_KEY` (30 lượt/giờ); có thể đặt `FDC_API_KEY=… npm run foods:build` với key miễn phí từ api.data.gov. Key này chỉ dùng trên máy chạy script, **không** đưa vào `.env.local`, Vercel hay commit.
+4. Kiểm tra diff của `src/data/foods.json`, chạy `npm test`, commit cả hai file. Không sửa tay `foods.json`.
+
+Nguồn: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov. (SR Legacy, CC0.)
+
 ## Thêm vào màn hình chính
 
 - **iPhone (Safari):** nút Chia sẻ → "Thêm vào MH chính".
@@ -136,3 +149,4 @@ Cài đặt (chủ dự án tự làm), dùng chung service account của trang 
 - Bạn bè: `docs/superpowers/specs/2026-12-09-mealmeal-friends-design.md`, `docs/superpowers/plans/2026-12-09-mealmeal-friends.md`
 - Chia sẻ món ăn với bạn bè: `docs/superpowers/specs/2026-12-10-mealmeal-friend-meals-design.md`, `docs/superpowers/plans/2026-12-10-mealmeal-friend-meals.md`
 - Admin xem món ăn: `docs/superpowers/specs/2026-12-10-mealmeal-admin-meals-design.md`, `docs/superpowers/plans/2026-12-10-mealmeal-admin-meals.md`
+- Tra bảng dinh dưỡng: `docs/superpowers/specs/2026-12-11-mealmeal-nutrition-db-design.md`, `docs/superpowers/plans/2026-12-11-mealmeal-nutrition-db.md`

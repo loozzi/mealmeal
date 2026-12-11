@@ -393,6 +393,8 @@ Mục đích: app không có đăng nhập, nên phải chặn việc người l
 
 ### 7.6 Prompt hệ thống
 
+> Từ 2026-12-11 prompt có thêm quy tắc chọn `food_id` và danh mục món ở cuối; server thay số của model bằng số trong bảng USDA khi khớp. Xem `docs/superpowers/specs/2026-12-11-mealmeal-nutrition-db-design.md`. Văn bản thật nằm ở `src/lib/server/prompt.ts`.
+
 Dùng nguyên văn bản dưới đây làm điểm khởi đầu. Builder được chỉnh câu chữ nếu thử nghiệm cho thấy kết quả tốt hơn, nhưng phải giữ đủ các quy tắc.
 
 ```
